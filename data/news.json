@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:28:40.390Z",
+ "updated": "2026-12-24T21:58:14.724Z",
  "items": [
   {
    "id": "046c52c1dede",
@@ -50,6 +50,22 @@
    ],
    "direct": false,
    "firstSeen": "2026-12-24T16:28:40.381Z"
+  },
+  {
+   "id": "fe3e17809c21",
+   "key": "uaepropertymarketsetformoredisciplinedgrowthin2027saysexpert",
+   "title": "UAE property market set for more disciplined growth in 2027, says expert",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQQVA5MjRxRjNWNW1FZUtTR3FRRlN1ZllPdEtGSF9TNFZRSFFpSUw1ZWRXZXdHWVVvMEI4dWYwWEItVjFIVGNDWnJDVUxFT1pvcTRQM3JRbm1iTk53S3dGcS1sOVRNaFNnbUpieFR1LXRpX1RqbmVjUXktS2VvdmhaR0hHbm8wMWludWFEYnhtZ28yRHBmcGU5bGxyM2ZuWjZlalY0bDJyZTZqUFE?oc=5",
+   "source": "TradeArabia",
+   "date": "2026-12-24T09:41:44.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [],
+   "categories": [
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-24T21:58:14.716Z"
   },
   {
    "id": "4c1f62d4594c",
@@ -4808,40 +4824,6 @@
    "image": "",
    "emirates": [],
    "categories": [],
-   "direct": true,
-   "firstSeen": "2026-11-29T15:27:38.080Z"
-  },
-  {
-   "id": "bbe1e752ad4c",
-   "key": "uaeproperty79ofprospectivesellerswillingtolisthomesatorbelowmarketvalu",
-   "title": "UAE property: 79% of prospective sellers willing to list homes at or below market value as buyers seek deals",
-   "link": "https://www.arabianbusiness.com/real-estate/uae-property-79-of-prospective-sellers-willing-to-list-homes-at-or-below-market-value-as-buyers-seek-deals",
-   "source": "Arabian Business",
-   "date": "2026-11-24T21:56:33.000Z",
-   "summary": "UAE property survey reveals 79% of prospective sellers would list homes at or below market value, 69% are open to negotiation and 72% of buyers want homes for personal use",
-   "image": "",
-   "emirates": [],
-   "categories": [
-    "Market"
-   ],
-   "direct": true,
-   "firstSeen": "2026-11-29T15:27:38.080Z"
-  },
-  {
-   "id": "34a3d5281952",
-   "key": "dubairentsfallbyupto15asnewtenantssecurecheaperdealsacrosskeycommuniti",
-   "title": "Dubai rents fall by up to 15% as new tenants secure cheaper deals across key communities",
-   "link": "https://www.arabianbusiness.com/abnews/dubai-rents-fall-by-up-to-15-as-new-tenants-secure-cheaper-deals-across-key-communities",
-   "source": "Arabian Business",
-   "date": "2026-11-24T18:14:30.000Z",
-   "summary": "Dubai apartment rents fall 9.1% for new tenants, with declines of up to 15% in Downtown Dubai. See rental trends across 13 communities and how renewals compare",
-   "image": "",
-   "emirates": [
-    "Dubai"
-   ],
-   "categories": [
-    "Rentals"
-   ],
    "direct": true,
    "firstSeen": "2026-11-29T15:27:38.080Z"
   }
