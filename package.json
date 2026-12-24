@@ -1,0 +1,18 @@
+{
+  "name": "uae-property-news",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Automated UAE real estate news aggregator",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "themes": "node scripts/build.mjs --previews",
+    "preview": "node scripts/build.mjs --previews && node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0"
+  }
+}
