@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T17:42:39.176Z",
+ "updated": "2026-12-25T22:50:51.760Z",
  "items": [
   {
    "id": "ae7b1d3c5205",
@@ -99,10 +99,10 @@
    "id": "d5c143ce65b6",
    "key": "landlordsmustgivetenantsthreemonthevictionnoticeundernewdubailaw",
    "title": "Landlords must give tenants three-month eviction notice under new Dubai law",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQ1pkelRzTDYwVk15WndoZWdkZl9ieks1UGoycjdyZUY4WnNVT3Nibk5Cc1AyVHQ2Y3JFaWJZU1NEUW1kZmpiN2tzTkRIZVlvV1V6dTlwUExfLTdUUlFpN0Z3SjhJU0l4c0JzMWdLc2dIa3lhNU9kT3VRNXhfdlZ0c29KMHkxbWYzU3ZWbG1QaTNfdzR3a0diaklsaE1FMWd5eFRIUmZPYnhvWHdWMm9tNXVnc19JUDg?oc=5",
+   "link": "https://www.arabianbusiness.com/business/landlords-must-give-tenants-three-month-eviction-notice-under-new-dubai-law",
    "source": "Arabian Business",
    "date": "2026-12-25T12:56:04.000Z",
-   "summary": "",
+   "summary": "Landlords must notify tenants of the reasons for eviction at least three months before the scheduled eviction date, unless otherwise agreed by both parties",
    "image": "",
    "emirates": [
     "Dubai"
@@ -111,7 +111,7 @@
     "Rentals",
     "Policy"
    ],
-   "direct": false,
+   "direct": true,
    "firstSeen": "2026-12-25T17:42:39.170Z"
   },
   {
@@ -395,16 +395,19 @@
    "id": "a5762d59d60d",
    "key": "6trendsthatwillshapedubairealestatein2027",
    "title": "6 trends that will shape Dubai real estate in 2027",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQanB5TXp1bjNla000T1dpc25xTmt3NXlfS3l0MkE5clR0dUdNemFvSFhLV2swemp6X0VCeEFmSmpiY04xaXhYSUNHMXRmNTZyRlJCRW81Sm5JWjFRMXc1TlpsU1Bjck5RekpYZllQWDZjUUJJdlo0V190b0luaHJYdG1UMl9wMkI2UGpmTlY5SF9TblMxMldxbmV3R1RKNl9fVTlORTBTcVIyTUE?oc=5",
-   "source": "Construction Week Online",
+   "link": "https://www.constructionweekonline.com/business/insights/6-trends-that-will-shape-dubai-real-estate-in-2027",
+   "source": "Construction Week",
    "date": "2026-12-25T07:09:00.000Z",
-   "summary": "",
-   "image": "",
+   "summary": "From borrowing power to payment plans and new supply, betterhomes sets out what buyers, sellers, tenants and landlords can expect in the year ahead",
+   "image": "https://www.constructionweekonline.com/cloud/2026/12/09/0328-0215_dubai-1000x667.jpeg",
    "emirates": [
     "Dubai"
    ],
-   "categories": [],
-   "direct": false,
+   "categories": [
+    "Rentals",
+    "Market"
+   ],
+   "direct": true,
    "firstSeen": "2026-12-25T10:26:06.699Z"
   },
   {
