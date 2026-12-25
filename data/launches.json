@@ -1,6 +1,26 @@
 {
  "projects": [
   {
+   "slug": "grounds",
+   "project": "Grounds",
+   "developer": "Aldar",
+   "area": null,
+   "emirate": "Dubai",
+   "firstSeen": "2026-12-25T10:00:00.000Z",
+   "updated": "2026-12-25T10:00:00.000Z",
+   "sources": [
+    {
+     "title": "Aldar Properties records AED 5.5 billion in sales from launch of Grounds residential project in Dubai",
+     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQWVdINTBfV0prS1JPYVRrX3Q5bjljeTJHWmFKNWxqRHVGMVdXREZWRjA4YW5weFB3R2VvLTBicnhxdHJtWWUwMHUtTnY4UHVmcDJqUXZ1WXJPQ3o1WkhYazVsV2xrRHVKMnVrNWFnX2pNOW42eXdaRlJSdW0yejcxcFV4MFFSTThrU2xvOURycjJCcHFTWVI3bUtrZThqLWgxdVVxR2J0WWJYYlBndXNMdE1HZGpaeEpYOG43ZVBWeHluRGVybkpGbmpTSEtRSDBtOWZrUXo2SGZtZnctZmtBSjN0Y2NUOXY1?oc=5",
+     "source": "PropNewsTime",
+     "date": "2026-12-25T10:00:00.000Z",
+     "summary": ""
+    }
+   ],
+   "facts": {},
+   "article": null
+  },
+  {
    "slug": "pending-7e31be0c8e",
    "project": null,
    "developer": "Aldar",
