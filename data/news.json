@@ -1,6 +1,45 @@
 {
- "updated": "2026-12-24T21:58:14.724Z",
+ "updated": "2026-12-25T02:32:55.248Z",
  "items": [
+  {
+   "id": "da9c47cdeea7",
+   "key": "dubaideveloperswantairtaxistopsattheirpropertiessaysrta",
+   "title": "Dubai developers want air taxi stops at their properties, says RTA",
+   "link": "https://www.khaleejtimes.com/uae/transport/dubai-developers-air-taxi-stops-rta-vertiports",
+   "source": "Khaleej Times",
+   "date": "2026-12-25T02:00:00.000Z",
+   "summary": "Property developers in Dubai are approaching the Roads and Transport Authority (RTA) to explore the possibility of having air taxi stations at their existing and future developments, as the emirate prepares to launch passenger services in 2027. The…",
+   "image": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2025-01-07/tgm8b3ik/IatmZma4tluc_TjWf5_Il3c2WFY.jpg?w=280",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Launches",
+    "Developers",
+    "Construction"
+   ],
+   "direct": true,
+   "firstSeen": "2026-12-25T02:32:55.241Z"
+  },
+  {
+   "id": "e62ddc56da81",
+   "key": "octanerentwinstwoworldluxurytravelawards2026andoffersmonthlycarrentali",
+   "title": "Octane Rent Wins Two World Luxury Travel Awards 2026 and Offers Monthly Car Rental in Dubai",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTTdIakd3MFdfMHgzc1Y2WnRqUzZMWDc3WnFLemlGVjh3MUwwUjkzRktwTVhLdUxWVFVmTkxMRTZHdnJJeHg4bV9aQllKX0xydWVVbXlOWnNyME5rektOYm1CeG90ekN5ZTRWbDdoZmJBM0F6a0pNUndWT3Zna1lLc3gzS1kwSWZveDhKVndBdTVzdVhRSFE?oc=5",
+   "source": "Yahoo Finance",
+   "date": "2026-12-24T15:08:00.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Rentals",
+    "Luxury"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-25T02:32:55.243Z"
+  },
   {
    "id": "046c52c1dede",
    "key": "dubaipropertymarketkeytrendsthatwillshaperealestatein2027",
@@ -23,16 +62,19 @@
    "id": "b22ce8db0c19",
    "key": "rasalkhaimahsettodelivernearly11000brandedhomesby2030",
    "title": "Ras Al Khaimah set to deliver nearly 11,000 branded homes by 2030",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQQ3lJRGZIQnJIaVhyRlhOUWNxVE1sQmt5UXhlMnJxSDBoWlVGSzNWZHFfMjgyV0h1SVAwZTQzOXoxWkxtMXk2cnpTZE83Tkp2alNIZXo3TkZzRFhpUkpFWHphQnpWNi14R2N4OHdFYWZsc2hCb0o1QlQ4R3ZGal9WRVYwRmlTSzhKamtCczF3aWkxd1Z2NzV5ZlVBVzQ2NjVuVTBfamtpNFRBR1di?oc=5",
+   "link": "https://www.arabianbusiness.com/real-estate/ras-al-khaimah-set-to-deliver-nearly-11000-branded-homes-by-2030",
    "source": "Arabian Business",
    "date": "2026-12-24T10:09:42.000Z",
-   "summary": "",
+   "summary": "Nearly 11,000 branded residences are scheduled for completion in Ras Al Khaimah by 2030, as the emirate emerges as a growing luxury property destination",
    "image": "",
    "emirates": [
     "Ras Al Khaimah"
    ],
-   "categories": [],
-   "direct": false,
+   "categories": [
+    "Construction",
+    "Luxury"
+   ],
+   "direct": true,
    "firstSeen": "2026-12-24T16:28:40.382Z"
   },
   {
@@ -4812,20 +4854,6 @@
    "categories": [],
    "direct": true,
    "firstSeen": "2026-11-29T15:27:38.083Z"
-  },
-  {
-   "id": "9a89c99de38f",
-   "key": "uaeapprovesdraft245bnfederalbudgetfor2027educationhealthcarehousingand",
-   "title": "UAE approves draft $24.5bn federal budget for 2027: Education, healthcare, housing and defence spending revealed",
-   "link": "https://www.arabianbusiness.com/abnews/uae-approves-draft-24-5bn-federal-budget-for-2027-education-healthcare-housing-and-defence-spending-revealed",
-   "source": "Arabian Business",
-   "date": "2026-11-25T00:06:28.000Z",
-   "summary": "UAE Federal National Council approves draft AED90.1bn ($24.5bn) federal budget for 2027, with spending allocations for education, healthcare, housing and defence.",
-   "image": "",
-   "emirates": [],
-   "categories": [],
-   "direct": true,
-   "firstSeen": "2026-11-29T15:27:38.080Z"
   }
  ]
 }
