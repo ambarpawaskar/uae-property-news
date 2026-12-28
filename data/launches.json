@@ -227,28 +227,6 @@
    "article": null
   },
   {
-   "slug": "pending-81a2b83caa",
-   "project": null,
-   "developer": "Aldar",
-   "area": null,
-   "emirate": "Dubai",
-   "firstSeen": "2026-12-14T11:52:18.000Z",
-   "updated": "2026-12-14T11:52:18.000Z",
-   "sources": [
-    {
-     "title": "Aldar launches $8.2bn Dubai masterplan, its biggest city project",
-     "link": "https://www.constructionweekonline.com/news/aldar-launches-8-2bn-dubai-masterplan-its-biggest-city-project",
-     "source": "Construction Week",
-     "date": "2026-12-14T11:52:18.000Z",
-     "summary": "Aldar has unveiled The Grounds, the Dubai masterplan with 12,000 homes, offices and schools, underscoring its biggest push in the emirate yet"
-    }
-   ],
-   "facts": {
-    "units": "12,000 homes"
-   },
-   "article": null
-  },
-  {
    "slug": "al-maryah-island",
    "project": "Al Maryah Island",
    "developer": "Aldar",
