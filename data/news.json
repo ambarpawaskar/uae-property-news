@@ -1,6 +1,303 @@
 {
- "updated": "2026-12-29T09:29:59.177Z",
+ "updated": "2026-12-29T17:57:47.259Z",
  "items": [
+  {
+   "id": "d15dd67cfdca",
+   "key": "abudhabiintroducesindexfortenantsandlandlordstoregulaterentincreases",
+   "title": "Abu Dhabi introduces index for tenants and landlords to regulate rent increases",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNNy1TM2RScnBDRTAwVTh3R1BUUzh2alBvcmF3OFJFSEJCdkFjZzh0RW1iVmtnV3JUTkJkejFGcFd5ajd5Ml83V05wSVBKS2lrM1FSaGhkTHlVbUFrNk41SXdCZnZMNTMyMUJFWmxHOWlod2k3NkJlb1pvbU5WQ05qeDhCeHltUkYzNTV0TjdGcHdxdVRSMjFyUmxRd0tEZEpYM25iN1RTUnZVVC1GS0ZXUjJLTjRhMnFVMXVVUV9ELUk5cERKU0tR?oc=5",
+   "source": "The National",
+   "date": "2026-12-29T17:02:35.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy",
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.252Z"
+  },
+  {
+   "id": "4b3976ac6596",
+   "key": "gdrfadubailaunchesrealestateinvestorresidencyservicesviataskeen",
+   "title": "GDRFA Dubai launches real estate investor residency services via 'Taskeen'",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWnA0QVFFY01WUDhUSlVfdkRvbnkyRFVCWGRDWDEyenBXeXhVRm0xMXBFWlhNSkFqRHdvUFcyazV3NS04c2ZzczlUMHNPUlF0YXRMUHk1TTVnSDBrUFNfeFZJRTMyYS1sOUFNalFzQzRFNHdtQ2FVNmJVSmZKaTN0d284LUVpZ3BhdGtIMFhLTXdGRDQzZURDbnNxaDU4RHp6SENIaFRXWVVDbkJUdXhFbXo3WXE2YWtTaUtwTXpB?oc=5",
+   "source": "Gulf Today",
+   "date": "2026-12-29T16:19:49.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Launches"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.252Z"
+  },
+  {
+   "id": "4fb3d30bf71a",
+   "key": "dubaisnewrentallawsset3monthnoticeforevictions",
+   "title": "Dubai's New Rental Laws Set 3-Month Notice For Evictions",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxObUtkTElXMkxGRW1TRFR2VnlMWl9Fekg4VU5QRTlqMS1KWDh2bkE2VFd2SmtwMjloMERxMGhhbzRVYnA0ZGxFRDhsUXM4UGk2S3pFalVnTmlaVzY3bGpVUkM2VklUcGhLb2hKeWtydVotTzJpXzNmeHprOHFscWZjZFVwR0g0WHRKTDJfeHBjU1RSWDdwWHRYV1RkRFpUSUdtVHBZZ0k0dC1FUFVBdVNMN01zYWZzZnlMa3ozNFFtcTNhM01Hdm1XMlZn?oc=5",
+   "source": "Forbes Middle East",
+   "date": "2026-12-29T15:18:36.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Rentals"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
+  {
+   "id": "ab1d0d8ba1a8",
+   "key": "dubailaunches5minuteonlinevisaapplicationsforpropertyinvestors",
+   "title": "Dubai launches 5-minute online visa applications for property investors",
+   "link": "https://www.khaleejtimes.com/business/dubai-launches-5-minute-online-visa-applications-for-property-investors",
+   "source": "Khaleej Times",
+   "date": "2026-12-29T15:15:53.000Z",
+   "summary": "Real estate investors in Dubai can now submit residency applications online in less than five minutes following the launch of integrated digital services linking the General Directorate of Identity and Foreigners Affairs – Dubai (GDRFA Dubai) with the…",
+   "image": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-07-14/yuthiloe/Dubai-skyline-9.jpg?w=280",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Launches",
+    "Policy"
+   ],
+   "direct": true,
+   "firstSeen": "2026-12-29T17:57:47.248Z"
+  },
+  {
+   "id": "c8f497aa62ea",
+   "key": "dubaipropertyinvestorsgetresidencyinunderfiveminutestoday",
+   "title": "Dubai property investors get residency in under five minutes today",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdC1Ed3JFaDNDNmE5SG9DQzZmcjBZWC1XcEVMTDBuVGg1Zk5BTnpsM2ctajJBODBJaTVySzYwUjJndlhraHdmekdhaGREWEtoMTFtOXZmUGRNUlJSLWxUTVQxWkNTajlVbnl6S0VFM0RxYTdfRUU4WkRIWVg4NzF2ZUVlRktnazcxTjlrczFfcUlCVjZCN01odE56Rjc2YzN1YjJROFYwNXdXX1ZiY2fSAcABQVVfeXFMTW9MZFhXZ1h3WGoyMEhrTGZ6djkxa0x4VlBESUUtNXVzMVE2YkFxZlh3WmgzaWdnSUV1Z0dWWXdSb0VST09SMjNSVi1GXzc4c01LVElUd2NYeUJfQlktMklmaXpaN19KV2dsdnRQSGQzQ3pkVnZaMmFvdnZfRVYxa0xxazJGOWd2ZXVpUGVyRk5kb2xCMWlQa25YcU13UFdYTDNuTTE4VWhjTmhwNUZaMnVBUDVTREhieVRUQTdvTmkw?oc=5",
+   "source": "Gulf News",
+   "date": "2026-12-29T14:58:47.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
+  {
+   "id": "dfcb11c70c1a",
+   "key": "abudhabiannouncesnewrentincreaserulesfromjanuary2027",
+   "title": "Abu Dhabi announces new rent increase rules from January 2027",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSlVYbXV3YS1NQkotR2ZsOWs5bTF6c01DWTJuVk9yWlBOd3N1eFZHU1Y5ajJEcEpXS0EwTWpqNXNGTzFGb2VGUEZrNU5yZDZIbFJ0YjNQblgyS00zZHpLSWtGcHhyTW1XWDVZYnd5bno0RzR4dl94ckVZWGlydUtGeHFmY0J2N2VVZmpwTVh0VEdRTkE?oc=5",
+   "source": "What's On",
+   "date": "2026-12-29T14:23:39.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
+  {
+   "id": "9bc0baba28f1",
+   "key": "dubaisnewrentallawswhatthenewtenancyandrentaldisputescentrelawsmeanfor",
+   "title": "Dubai’s new rental laws: What the new tenancy and Rental Disputes Centre laws mean for landlords and tenants",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPZmFscUJXbXgybjhLUDlQSFJxOVJJb2xFTWxMQWF4c1pMRHV3Y1JsMTFEUmlqYkVIZ0drSjdGU2NQZXk3azVJU1ZqWjZZTXB3ekVid2NKSkpWa3RDR3hkYy0wWE9kblZtUUVGTnV2ZVVSR21jUXdRcWNOdS1EcEE0bS0wMmNhVDZkSjFya0kxdFdqQ1pYTXRSYlVFeXI2QlFrUUV6S2RSQXBWQThJNVFQNzBrT3F4S2k5ZWhTaVlqc1I4bWlrb2hMWHpOMjJLMzhLdFRYMjlEWmJ3ZGlFSVlZTFFRd9IB_gFBVV95cUxPOXhhZTNmYWdEcjdINzJDY1BGbjNCZzJPazAyeEtYcnB0SjJ5NDc4WnpsSmFlSDVrZHlQTFZmaVF6SmZ0c1hwVGlmaXNxWHJpcjVRTGotUzhtNEFTQzRQSnY2NDhNbWtIR2VnbnFZdWpXeFBBU3dmNXZ6SnVCOTN4NjZZWi1qSjJnTVlneFdseXFTSExBWF9MeFk1bUktVmpGMmkza2JuSzh6NlNrTXR4VXlsS0RYd2JUcTBzMlQ0ZlE4VXE3WlR4VjVoWVRLS3lmXzBrd082RVhLZzNHaERvcVJLMEJSQS02eTBzbVJDTl9KUGo5ZDlRLTYyUXRTdw?oc=5",
+   "source": "Emirates 24|7",
+   "date": "2026-12-29T13:11:00.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Rentals"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.252Z"
+  },
+  {
+   "id": "eba58f9dfc1f",
+   "key": "dubaipropertymarketwhatitalianbuyerscanlearnfromtheaed917billionheadli",
+   "title": "Dubai Property Market: What Italian Buyers Can Learn From The AED 917 Billion Headline",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQS05uRVd2N2Jud0Vkd3ZtODZpRnQ5NDYtV0Y1RVkwV0tNTlRTUUQ0T1MycEpsVVMtVXJQT3dDM0NwT1E5QlNqNjRiT3Fld2c2clpEdTNOS0VpcXhacU1wYk9HZ3pHQU5KWV9NdDAwclhFVnNua0hsbWxkSGo3MzUzYy1SMHNHTXhiUFEyR09STjNfa01qd3ZfU2lBbmFnOWhDX1p1N0k3aWhvZjRhT255STNKQjN0dw?oc=5",
+   "source": "Mena FN",
+   "date": "2026-12-29T13:00:23.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
+  {
+   "id": "b5e4c594002c",
+   "key": "abudhabiinvestment2027rentindexmeetsglobalcapital",
+   "title": "Abu Dhabi Investment 2027: Rent Index Meets Global Capital",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9JRW5tWkhBTE4zSXRobmZpaFI3N2VIclpaSUhaLTJRQ0ExX0VDcUh1MXZxWHJuMFVIb2JKVFZvOFpGc2sxVXVGRlB2RVlEOTZmRHhvNTlGZ1lmOC10dDRxdmJaenh5SEhXMVJPUDNGa05KN3lPQVR2WUhiY3lUclU?oc=5",
+   "source": "Dubai Chronicle",
+   "date": "2026-12-29T12:58:28.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.252Z"
+  },
+  {
+   "id": "78f04913f389",
+   "key": "abudhabirentalindexexplaineddonewrenthikerulesapplytoalltenancycontrac",
+   "title": "Abu Dhabi rental index explained: Do new rent hike rules apply to all tenancy contracts?",
+   "link": "https://www.khaleejtimes.com/business/property/abu-dhabis-new-rental-index-what-happens-if-landlord-fails-to-give-60-day-notice",
+   "source": "Khaleej Times",
+   "date": "2026-12-29T12:24:59.000Z",
+   "summary": "Abu Dhabi tenants whose landlords fail to provide written notice of a proposed rent increase at least 60 days before their tenancy expires will have their contracts renewed on the same terms, according to official guidance on the emirate's new rental…",
+   "image": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-12-29/ezsa0t5w/Screenshot-2026-12-29-at-2.54.43-pm.png?w=280",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy",
+    "Market"
+   ],
+   "direct": true,
+   "firstSeen": "2026-12-29T17:57:47.249Z"
+  },
+  {
+   "id": "2b67d6d59c3f",
+   "key": "abudhabiannouncesnewrentincreaserulesfromjanuary12027",
+   "title": "Abu Dhabi announces new rent increase rules from January 1, 2027",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbjR1TFF6WnE0d084UlJlbnJnc0s1VXk3TEpCQTM0U01ZSFQ1NjFtRlE2LVhCT1Y1b1p6clBjREFCSTRWRGFyLURWTWtLa25hZGxoNHpna1lVV200bG56VUNCT0ZreENsVy1oMThRQWM3d3BONk51THRTRmt5aWw4M3Bpc0w5RXQzUjZTTk5BRkxScC00cF9nUmprSXlRYTg3MmfSAbwBQVVfeXFMTzFPUk5yN2xSUDViWmlEWk9XZWloU1V6THMwWWVVcnluNk5kbUpWLWk1Uml3aE9xcVRRUXRneS13QUUtOFdGdnZLU0R2TE1fZjVIaFlPZTVRRkN0b3JmSE1sWUN1Yi11LWlOczVwN19qbjhoVWkzR3hEb1JGcDlVWHdPbjdMU1VKMmVfNEw5MThGZGJlWnJTNDJ1d01QQU1MTDlCVElKWE1pS3pMR3UtUFlWVDNRcUpySVFZcXA?oc=5",
+   "source": "Emirates 24|7",
+   "date": "2026-12-29T11:54:00.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.252Z"
+  },
+  {
+   "id": "de78e3658a31",
+   "key": "dubaisstakeopenstokenisedushealthcarepropertyfrom500",
+   "title": "Dubai's Stake opens tokenised US healthcare property from $500",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQQzk2SzdwbkM2SDZubkJGdUk3WEI3aVU2VmsxOGh1OXpjNjJvWUtWeFRnWlNqVnhDaDllb1hkYlpUaUJDRUJoQjBBenQ4Vnk0dXpXajFxRUNsVGM3T3NjSThQQktEOFVpQ2JCelQtRVc4eFlpc3l2Ui11M3htVVgzUWtjQXA5S2djYlpUOF9RbGVXWXkyQjRLTnBtNA?oc=5",
+   "source": "Dealroom",
+   "date": "2026-12-29T10:55:12.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Finance"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
+  {
+   "id": "2503c4d417a1",
+   "key": "rentinginabudhabinewrentincreaserulestakeeffectjanuary1",
+   "title": "Renting in Abu Dhabi? New rent increase rules take effect January 1",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdUU2VnNNdVlqc250eEZaX3JSY0sxZXV4T1Fhbk5fc2Zjek9jbnUzSEpEdy1pSkhSdGJwUVQ4Ulh5RTJFbUNuQV9GV3FLZU14cUJXVVJ4Z1o5cjlYTlVrZk9fUUZPOFZ5YW9MeFBQcHdwaFhjMmtKbnhLMmlsR25TVTJmYXpyY0stY0Ixa2JLMGRpbjdMVTA0UUpWMUdpR3MxenpvOUNaejJ6bTEyOGc?oc=5",
+   "source": "Gulf Business",
+   "date": "2026-12-29T10:49:48.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
+  {
+   "id": "8b37ff0c29a5",
+   "key": "adrecandadgmintroducenewindexbasedframeworkforresidentialtenancyrenewa",
+   "title": "ADREC and ADGM introduce new index-based framework for residential tenancy renewals in Abu Dhabi from 1 January 2027",
+   "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQaEEyVHhleEFWYTJKZTFxSDBKWXItNVhoaUh4QTZMRHBXamVWQTVPajRmemRNTFhXVTBBZzlYSEUzU0dMbG5JZ0lEMTcyaXVPUnV6VEwzV0NqS3N1TkcyUVlpT0ZvVWl4MjloSmJFTDMycS0tdlZLdW41TnE1OXlMaXhoWGhadGZSamNORGs1bHRRa0dRMXJHUGtmS0lmRkRHajJzYjkyZDN2VVpTamFlaV9FaGdUc0Q2YTFrc3hkaGRSczdkNVJGUFdBeWJGMXY3Y2xRaV94WktWYjFnemtWMWxISnJlaHZQTmJpeC1Vb2VyQUVqdE1HZFB0czJPRkxUVUVWa0RyYTZMdw?oc=5",
+   "source": "Zawya",
+   "date": "2026-12-29T10:48:00.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
+  {
+   "id": "828277ff15a3",
+   "key": "abudhabisetsresidentialrenthikerulesbasedonrentalindexfromjan2027",
+   "title": "Abu Dhabi sets residential rent hike rules based on rental index from Jan 2027",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPXzR2YS1sTHRPSHVOUGpFbW5xWTVndUZuOE1ST3BBYWUyV0NkTDZTN01xaHBfVXhTaUVMbnh3ejBzYlBMb3U3bWNzb3ZLcnVIMDVBSFZ4elNmVGxPZXl6M0lsZld3dEd5X2ZHRm9qRkNhanZoSldhREJET0N3cGJuU29wY3NfeGRIeThhQVdwaC1BUWhEUURLQUJZUjZQbnRCdzExdXozek43SlNORG4xWlNzNXRXczR2RHRMRUYxZzZybDjSAcsBQVVfeXFMTS1NNWc4bjJDQ0xrUHpyUHVYZGFuWk8xaEpyQi16Q3Y1Wlk4Tm83T3loeVN2aFFBV3RaU2tKaW1yenNhMWFKSXNXUm9MVzZyNlVLS2U3bDVWemN0V0w2Um5jUTc5MFFCNll5RnJjTkw3b0xxbmV6UlVDcS1QQjVXc2JjcWFZX1VBSlZRSExHMnFEdjVWbVFReV9UQjB5N0tBejZNMVBYaGt1Y09zUTRiZlpTcElIS2U5NGFLOFVXd29rcTRQQkx1bmlPUkk?oc=5",
+   "source": "Khaleej Times",
+   "date": "2026-12-29T10:33:24.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy",
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.252Z"
+  },
+  {
+   "id": "b033e3429518",
+   "key": "abudhabirealestatecentreandadgmintroducenewindexbasedframeworkforresid",
+   "title": "Abu Dhabi Real Estate Centre and ADGM introduce new index-based framework for residential tenancy renewals from 1 January 2027",
+   "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPa2owSndoYllEQnk5Y051REVmbkRvQlk1VjItWTRvUVJMczJJXzhXTEhXeUpESmw3Ym5RalBtZU5MZXl3RjVHSlN0MzhFSmhzTVdoWWZmMnZyUjVoYlpRYkZ5TFdCdUZzWUtrRUlWZW03ZkY0TWZ6TTB6S3JiNUhNVDhoai1DVWZESHZmdWo5SkpWSl9SYlM3a2NPLV9VUEtUZnBMb2l0eU5xMXdPR1U0YVpVWUdyS1N5OXgzbUVMdjFHRGdIYlNOTl9mbEJmMHItUFFrSlhOMDNpQ2FJTWZtcmxnWUlEdXlrdlJHN3BLYzRzZ2VmRW5kNS1Nb09yNEFrLXRuTUpDeVE4Zw?oc=5",
+   "source": "مكتب أبوظبي الإعلامي",
+   "date": "2026-12-29T09:22:27.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-29T17:57:47.250Z"
+  },
   {
    "id": "b7594b325fe3",
    "key": "uaepropertymarketpoisedforgrowthin2027",
@@ -5452,56 +5749,6 @@
    ],
    "direct": true,
    "firstSeen": "2026-12-03T18:55:12.371Z"
-  },
-  {
-   "id": "a62d8f711f16",
-   "key": "dubaismarthousingpassportadigitalidentityforeveryhome",
-   "title": "Dubai Smart Housing Passport: A Digital Identity for Every Home",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4zb0pkeEZlYkZIUE9ZTl9IRUJDTzEwMXBkWE9rUWRXbzZ4UzJ0MW9DbFhSZTVOTkNyay1YTTR3b1J2R21GWlBITXd4OHlRUlpvZnFLT0FZY2tVdEJhUGVFTzJpeVdTTG1nY2x5ZDdUYnhXcUh0ZzhoNnEtTQ?oc=5",
-   "source": "Dubai Chronicle",
-   "date": "2026-11-29T13:47:36.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [
-    "Dubai"
-   ],
-   "categories": [],
-   "direct": false,
-   "firstSeen": "2026-11-29T15:27:38.084Z"
-  },
-  {
-   "id": "95083e06edcc",
-   "key": "somesharjahbusinessesmayget50parkingdiscountsewabillinstalmentspropose",
-   "title": "Some Sharjah businesses may get 50% parking discount; Sewa bill instalments proposed",
-   "link": "https://www.khaleejtimes.com/business/some-sharjah-businesses-may-get-50-parking-discount-sewa-bill-instalments-proposed",
-   "source": "Khaleej Times",
-   "date": "2026-11-29T11:26:31.000Z",
-   "summary": "Some hotels and hotel apartments in Sharjah will get a 50 per cent discount on fees for three parking spaces allocated to them, under a measure approved after coordination between the Sharjah Chamber of Commerce and Industry (SCCI) and Sharjah City…",
-   "image": "https://imgengine.khaleejtimes.com/khaleejtimes-english/2026-11-29/vzo0ku4d/sharjah.avif?w=280",
-   "emirates": [
-    "Sharjah"
-   ],
-   "categories": [
-    "Policy"
-   ],
-   "direct": true,
-   "firstSeen": "2026-11-29T15:27:38.082Z"
-  },
-  {
-   "id": "053c75d2fbb7",
-   "key": "abudhabiannounces167bnhousingbenefitspackagefor3867citizens",
-   "title": "Abu Dhabi announces $1.67bn housing benefits package for 3,867 citizens",
-   "link": "https://www.arabianbusiness.com/finance/abu-dhabi-announces-1-67bn-housing-benefits-package-for-3867-citizens",
-   "source": "Arabian Business",
-   "date": "2026-11-29T10:36:11.000Z",
-   "summary": "Abu Dhabi approves an AED6.134bn ($1.67bn) housing benefits package for 3,867 UAE citizens, including housing grants, residential land, loans and repayment exemptions",
-   "image": "",
-   "emirates": [
-    "Abu Dhabi"
-   ],
-   "categories": [],
-   "direct": true,
-   "firstSeen": "2026-11-29T15:27:38.077Z"
   }
  ]
 }

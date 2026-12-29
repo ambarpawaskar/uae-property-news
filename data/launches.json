@@ -1,6 +1,26 @@
 {
  "projects": [
   {
+   "slug": "taskeen",
+   "project": "Taskeen",
+   "developer": null,
+   "area": null,
+   "emirate": "Dubai",
+   "firstSeen": "2026-12-29T16:19:49.000Z",
+   "updated": "2026-12-29T16:19:49.000Z",
+   "sources": [
+    {
+     "title": "GDRFA Dubai launches real estate investor residency services via 'Taskeen'",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNWnA0QVFFY01WUDhUSlVfdkRvbnkyRFVCWGRDWDEyenBXeXhVRm0xMXBFWlhNSkFqRHdvUFcyazV3NS04c2ZzczlUMHNPUlF0YXRMUHk1TTVnSDBrUFNfeFZJRTMyYS1sOUFNalFzQzRFNHdtQ2FVNmJVSmZKaTN0d284LUVpZ3BhdGtIMFhLTXdGRDQzZURDbnNxaDU4RHp6SENIaFRXWVVDbkJUdXhFbXo3WXE2YWtTaUtwTXpB?oc=5",
+     "source": "Gulf Today",
+     "date": "2026-12-29T16:19:49.000Z",
+     "summary": ""
+    }
+   ],
+   "facts": {},
+   "article": null
+  },
+  {
    "slug": "grounds",
    "project": "Grounds",
    "developer": "Aldar",
