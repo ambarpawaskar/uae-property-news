@@ -21,6 +21,26 @@
    "article": null
   },
   {
+   "slug": "pending-f60b6f7228",
+   "project": null,
+   "developer": "Pantheon",
+   "area": null,
+   "emirate": null,
+   "firstSeen": "2026-12-28T09:04:23.000Z",
+   "updated": "2026-12-28T09:04:23.000Z",
+   "sources": [
+    {
+     "title": "UAE Business: Pantheon unveils $408m affordable housing project in Georgia",
+     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBENk1aQ1NDVEtqeEUycnRmSFRLeTk3T2JpaDVBaTFDWklpTTZhdDVmc0w0MkRLVENJcEhJMmljNjNtMGRWb21KWjN5Qjk3NkhnYkxV?oc=5",
+     "source": "Gulf Daily News (Bahrain)",
+     "date": "2026-12-28T09:04:23.000Z",
+     "summary": ""
+    }
+   ],
+   "facts": {},
+   "article": null
+  },
+  {
    "slug": "grounds",
    "project": "Grounds",
    "developer": "Aldar",
