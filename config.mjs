@@ -13,6 +13,7 @@ export const SITE = {
   contactEmail: "",  // shown on Contact/About/Privacy. REQUIRED before applying to AdSense
   editor: "",        // your name (or the publication's editor), shown on About and Editorial policy
   theme: "editorial", // editorial | skyline | desert | minimal | bulletin  (see scripts/themes.mjs)
+  layout: "magazine", // magazine (hero + launches + photo cards) | classic (headline list, uses theme)
   domain: "",        // e.g. "uaepropertywire.com" → writes CNAME for GitHub Pages. AdSense needs your own domain.
 };
 
@@ -21,7 +22,7 @@ export const SITE = {
 // 2. In AdSense → Ads → By ad unit, create the units below and paste each slot ID.
 // Until `client` is set, the site shows grey placeholder boxes so you can review the layout.
 export const ADS = {
-  client: "",
+  client: "ca-pub-5037233700806018",
   slots: {
     header:  "",  // Display ad, responsive. Below the masthead, top of every page.
     sidebar: "",  // Display ad, responsive (renders 300×250). Top of the right column.
