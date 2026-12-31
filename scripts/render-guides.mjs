@@ -1,0 +1,164 @@
+// Guides: each Markdown file in guides/ becomes /guides/<file-name>.html, and /guides/ lists them all.
+// Front matter (between --- lines) holds title, description, category and last_reviewed.
+import { readdir, readFile } from "node:fs/promises";
+import { basename } from "node:path";
+import { SITE } from "../config.mjs";
+import { esc, ad } from "./render.mjs";
+import { magShell } from "./mag-shell.mjs";
+
+const GUIDES_DIR = new URL("../guides/", import.meta.url);
+
+const GUIDE_CSS = `
+.guide table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
+.guide th,.guide td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+.guide th{font-weight:600;color:var(--ink2);background:#faf7f0}
+.guide .table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;margin:8px 0 24px}
+.guide .table-wrap table{margin:0}
+.guide ul.check{list-style:none;padding-left:0}
+.guide ul.check li::before{content:"\\2610  ";color:var(--accent)}
+.guide ol,.guide ul{font:18px/1.7 Newsreader,Georgia,serif;margin:0 0 16px;padding-left:22px}
+.guide h3{font:600 21px/1.25 Newsreader,Georgia,serif;margin:28px 0 10px}
+.guide hr{border:0;border-top:1px solid var(--rule);margin:30px 0}
+.guide b{font-weight:600}
+`;
+
+function parseFront(text) {
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?/);
+  const meta = {};
+  if (m) {
+    for (const line of m[1].split("\n")) {
+      const i = line.indexOf(":");
+      if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    }
+  }
+  return { meta, body: m ? text.slice(m[0].length) : text };
+}
+
+// Escape first, then add the few inline styles we use.
+const inline = (s) =>
+  esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, t, u) => `<a href="${u}" rel="noopener">${t}</a>`)
+    .replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, (_, p, u) => `${p}<a href="${u}" rel="noopener">${u}</a>`);
+
+const BLOCK_START = /^(#{2,3} |\||- |\d+\. |---)/;
+
+export function markdownToHtml(md) {
+  const lines = md.split("\n");
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    if (/^##\s/.test(line)) { out.push(`<h2 class="sec">${inline(line.replace(/^##\s+/, ""))}</h2>`); i++; continue; }
+    if (/^###\s/.test(line)) { out.push(`<h3>${inline(line.replace(/^###\s+/, ""))}</h3>`); i++; continue; }
+    if (/^---+\s*$/.test(line.trim())) { out.push("<hr>"); i++; continue; }
+    if (line.startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith("|")) { rows.push(lines[i]); i++; }
+      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const [head, , ...body] = rows;
+      out.push(`<div class="table-wrap"><table><thead><tr>${cells(head).map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body
+        .map((r) => `<tr>${cells(r).map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`)
+        .join("")}</tbody></table></div>`);
+      continue;
+    }
+    if (/^- \[ \] /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^- \[ \] /.test(lines[i])) { items.push(lines[i].replace(/^- \[ \] /, "")); i++; }
+      out.push(`<ul class="check">${items.map((t) => `<li>${inline(t)}</li>`).join("")}</ul>`);
+      continue;
+    }
+    if (/^- /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^- /.test(lines[i])) { items.push(lines[i].replace(/^- /, "")); i++; }
+      out.push(`<ul>${items.map((t) => `<li>${inline(t)}</li>`).join("")}</ul>`);
+      continue;
+    }
+    if (/^\d+\. /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\d+\. /.test(lines[i])) { items.push(lines[i].replace(/^\d+\. /, "")); i++; }
+      out.push(`<ol>${items.map((t) => `<li>${inline(t)}</li>`).join("")}</ol>`);
+      continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !BLOCK_START.test(lines[i])) { para.push(lines[i].trim()); i++; }
+    out.push(`<p>${inline(para.join(" "))}</p>`);
+  }
+  return out.join("\n");
+}
+
+async function loadGuides() {
+  const files = (await readdir(GUIDES_DIR)).filter((f) => f.endsWith(".md")).sort();
+  const guides = [];
+  for (const f of files) {
+    const { meta, body } = parseFront(await readFile(new URL(f, GUIDES_DIR), "utf8"));
+    guides.push({ slug: basename(f, ".md"), meta, html: markdownToHtml(body) });
+  }
+  return guides;
+}
+
+function guidePage(g, others, updated) {
+  const title = g.meta.title || g.slug;
+  const desc = g.meta.description || "";
+  const body = `
+<section class="wrap page-head">
+  <div class="crumbs"><a href="../">Home</a> / <a href="./">Guides</a> / ${esc(g.meta.category || "Guide")}</div>
+  <h1>${esc(title)}</h1>
+  <p class="dek">${esc(desc)}</p>
+  <div class="meta">Last reviewed ${esc(g.meta.last_reviewed || "")}</div>
+</section>
+<main class="wrap grid">
+  <article class="guide body">${g.html}</article>
+  <aside>
+    ${others.length ? `<h4>More guides</h4><ol class="ll">${others.map((o) => `<li><a href="${o.slug}.html">${esc(o.meta.title || o.slug)}</a><span>${esc(o.meta.category || "")}</span></li>`).join("")}</ol>` : ""}
+    <a class="all" href="./">All guides →</a>
+    ${ad("sidebar", "ad-side", "Sidebar · 300×250")}
+  </aside>
+</main>`;
+  return magShell({
+    title: `${title} | ${SITE.name}`,
+    description: desc,
+    canonical: `${SITE.url.replace(/\/?$/, "/")}guides/${g.slug}.html`,
+    base: "../",
+    body,
+    updated,
+    ogType: "article",
+    css: GUIDE_CSS,
+  });
+}
+
+function indexPage(guides, updated) {
+  const cards = guides
+    .map((g) => `<article class="lcard"><span class="kicker">${esc(g.meta.category || "Guide")}</span><h2><a href="${g.slug}.html">${esc(g.meta.title || g.slug)}</a></h2><p>${esc(g.meta.description || "")}</p><div class="when">Last reviewed ${esc(g.meta.last_reviewed || "")}</div></article>`)
+    .join("");
+  const body = `
+<section class="wrap page-head">
+  <div class="crumbs"><a href="../">Home</a> / Guides</div>
+  <h1>Buying guides</h1>
+  <p class="dek">Plain-English guides to buying, renting and owning property in the UAE, with figures checked against official sources.</p>
+</section>
+<main class="wrap">
+  ${guides.length ? `<div class="lgrid">${cards}</div>` : `<div class="empty-state">Guides are on their way.</div>`}
+</main>`;
+  return magShell({
+    title: `Buying Guides | ${SITE.name}`,
+    description: "Plain-English UAE property buying guides, checked against official sources.",
+    canonical: `${SITE.url.replace(/\/?$/, "/")}guides/`,
+    base: "../",
+    body,
+    updated,
+    active: "guides",
+  });
+}
+
+// Returns [{ path, html }] for every guide and for the /guides/ index.
+export async function renderGuides(updated) {
+  const guides = await loadGuides();
+  const pages = guides.map((g) => ({
+    path: `guides/${g.slug}.html`,
+    html: guidePage(g, guides.filter((o) => o.slug !== g.slug).slice(0, 5), updated),
+  }));
+  pages.push({ path: "guides/index.html", html: indexPage(guides, updated) });
+  return pages;
+}

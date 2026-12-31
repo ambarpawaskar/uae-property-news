@@ -60,7 +60,7 @@ aside h4{margin:0 0 10px;font:700 11px Inter,sans-serif;text-transform:uppercase
 // Lazy ad loader (same rules as the homepage: only fill slots that are on screen).
 const AD_JS = `<script>(()=>{const p=new Set(document.querySelectorAll("ins.ad-ins"));const f=i=>{if(!p.has(i)||!i.offsetWidth)return;p.delete(i);i.classList.add("adsbygoogle");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}};if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&f(e.target)),{rootMargin:"400px 0px"});p.forEach(i=>io.observe(i))}else p.forEach(f)})();</script>`;
 
-export function magShell({ title, description, canonical, base = "", body, jsonLd = "", updated, active = "", noindex = false, ogType = "website" }) {
+export function magShell({ title, description, canonical, base = "", body, jsonLd = "", updated, active = "", noindex = false, ogType = "website", css = "" }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -80,7 +80,7 @@ export function magShell({ title, description, canonical, base = "", body, jsonL
 ${adsLive() ? `<meta name="google-adsense-account" content="${esc(ADS.client)}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS.client)}" crossorigin="anonymous"></script>` : ""}
 ${jsonLd}
-<style>${MAG_CSS}${MAG_PAGE_CSS}${HEADER_CSS}</style>
+<style>${MAG_CSS}${MAG_PAGE_CSS}${HEADER_CSS}${css}</style>
 </head>
 <body>
 ${magHeader({ base, active })}
