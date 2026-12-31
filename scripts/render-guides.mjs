@@ -20,6 +20,11 @@ const GUIDE_CSS = `
 .guide h3{font:600 21px/1.25 Newsreader,Georgia,serif;margin:28px 0 10px}
 .guide hr{border:0;border-top:1px solid var(--rule);margin:30px 0}
 .guide b{font-weight:600}
+.guide,.guide-hero,.guide-hero img{min-width:0;max-width:100%}
+.guide-hero{margin:22px 0 26px}
+.guide-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+.guide-hero figcaption{font-size:12px;color:var(--ink2);margin-top:8px}
+.gcard-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:6px}
 `;
 
 function parseFront(text) {
@@ -109,7 +114,10 @@ function guidePage(g, others, updated) {
   <div class="meta">Last reviewed ${esc(g.meta.last_reviewed || "")}</div>
 </section>
 <main class="wrap grid">
-  <article class="guide body">${g.html}</article>
+  <article class="guide body">
+    <figure class="guide-hero"><img src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="Illustrative photo for this guide" width="1200" height="675"><figcaption>Illustrative image</figcaption></figure>
+    ${g.html}
+  </article>
   <aside>
     ${others.length ? `<h4>More guides</h4><ol class="ll">${others.map((o) => `<li><a href="${o.slug}.html">${esc(o.meta.title || o.slug)}</a><span>${esc(o.meta.category || "")}</span></li>`).join("")}</ol>` : ""}
     <a class="all" href="./">All guides →</a>
@@ -130,7 +138,7 @@ function guidePage(g, others, updated) {
 
 function indexPage(guides, updated) {
   const cards = guides
-    .map((g) => `<article class="lcard"><span class="kicker">${esc(g.meta.category || "Guide")}</span><h2><a href="${g.slug}.html">${esc(g.meta.title || g.slug)}</a></h2><p>${esc(g.meta.description || "")}</p><div class="when">Last reviewed ${esc(g.meta.last_reviewed || "")}</div></article>`)
+    .map((g) => `<article class="lcard"><img class="gcard-img" src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="" loading="lazy"><span class="kicker">${esc(g.meta.category || "Guide")}</span><h2><a href="${g.slug}.html">${esc(g.meta.title || g.slug)}</a></h2><p>${esc(g.meta.description || "")}</p><div class="when">Last reviewed ${esc(g.meta.last_reviewed || "")}</div></article>`)
     .join("");
   const body = `
 <section class="wrap page-head">
@@ -149,6 +157,7 @@ function indexPage(guides, updated) {
     body,
     updated,
     active: "guides",
+    css: GUIDE_CSS,
   });
 }
 
