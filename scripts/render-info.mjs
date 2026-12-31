@@ -15,7 +15,7 @@ function page(slug, title, description, sections, updated) {
   <div class="crumbs"><a href="./">Home</a> / ${esc(title)}</div>
   <h1>${esc(title)}</h1>
 </section>
-<main class="wrap"><div class="body" style="padding:12px 0 40px">
+<main class="wrap"><div class="body info-body">
 ${sections.map(([h, paras]) => `${h ? `<h2 class="sec">${esc(h)}</h2>` : ""}${paras.map((p) => (p.startsWith("<ul") ? p : `<p>${p}</p>`)).join("")}`).join("\n")}
 </div></main>`;
   return shell({ title: `${title} | ${SITE.name}`, description, canonical: url(slug), base: "", theme: SITE.theme, body, updated, active: "", ogType: "website" });
