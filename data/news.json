@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:18:13.380Z",
+ "updated": "2026-12-31T18:26:34.699Z",
  "items": [
   {
    "id": "e03c2159f46c",
@@ -124,18 +124,19 @@
    "id": "34c5dbbb1ee2",
    "key": "dubais5mostexpensiveapartmentsalesof2026revealed",
    "title": "Dubai’s 5 most expensive apartment sales of 2026 revealed",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUnhOdllmdVR5Xzcwd1JmWU9QRVpEUGdMcFVTQ1IzRFAzRUFXazdObEIxN2twZFZ1YzJpUVJDUmtvZzVaMjNDTDV3LWdDSnVSSjlEaUt3bk05bnJPd21IX0ZnR0U5RWVxMUlpNGFKTVcyWUJQUXEzbVBUUWdsU1pSLU9hY2lYTng3RnBJZmJNUVlFRTVNVlVoMUhJNEpvMm1xWXl1cGhBb0R0OWM?oc=5",
-   "source": "Construction Week Online",
+   "link": "https://www.constructionweekonline.com/power-lists/dubais-5-most-expensive-apartment-sales-of-2026-revealed",
+   "source": "Construction Week",
    "date": "2026-12-31T08:30:00.000Z",
-   "summary": "",
-   "image": "",
+   "summary": "Dubai’s top five apartment sales in 2026 reached AED 1.41 billion, highlighting demand for ultra-prime homes",
+   "image": "https://www.constructionweekonline.com/cloud/2026/12/30/69e72c5948c6221904365d7c_Aman-Residences-Dubai-S045-lnternal-Living-Room-Daylight-938x750.jpg",
    "emirates": [
     "Dubai"
    ],
    "categories": [
-    "Market"
+    "Market",
+    "Luxury"
    ],
-   "direct": false,
+   "direct": true,
    "firstSeen": "2026-12-31T10:48:48.619Z"
   },
   {
@@ -453,18 +454,18 @@
    "id": "31068ab1f0e7",
    "key": "dubailaunches5minutedigitalresidencyapplicationsforpropertyinvestors",
    "title": "Dubai launches 5-minute digital residency applications for property investors",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxObTlIN2lsV0F3VV84UkNfamtQdjJVSzVTV2JyNzVVbzNtb01KWEQ5eXJMVm1kM2NhUkE5QWszTTlidU9BSnMzWFI2U3ZvYWFCSzJtRHU3YUlOUUNzLVVpWW1Yd3ZZRmV1WHBLbHJYMUt5TGFyMHFYR3F5UFdWcDRtVEpLQVhvZWg1Q1JISkhNQXFXNHJkcTdCSWdjZzZxZV9MZzR5OTAyQzVjbFdaM05Qa2FsNnJuRWs5NVNLb0hFS1dBWGQ3a2JKdkZPbVlpbUE?oc=5",
-   "source": "Construction Week Online",
+   "link": "https://www.constructionweekonline.com/business/insights/dubai-launches-5-minute-digital-residency-applications-for-property-investors",
+   "source": "Construction Week",
    "date": "2026-12-30T09:20:00.000Z",
    "summary": "",
-   "image": "",
+   "image": "https://www.constructionweekonline.com/cloud/2026/12/30/1748164348-DLDBuilding-2-1000x667.webp",
    "emirates": [
     "Dubai"
    ],
    "categories": [
     "Launches"
    ],
-   "direct": false,
+   "direct": true,
    "firstSeen": "2026-12-30T14:26:54.650Z"
   },
   {
@@ -484,6 +485,24 @@
    "firstSeen": "2026-12-30T14:26:54.648Z"
   },
   {
+   "id": "fcbee8600c2d",
+   "key": "theleelatomakeinternationaldebutindubaiwithpalmjumeirahresortin2028",
+   "title": "The Leela to make international debut in Dubai with Palm Jumeirah resort in 2028",
+   "link": "https://www.constructionweekonline.com/projects-tenders/the-leela-to-make-international-debut-in-dubai-with-palm-jumeirah-resort-in-2028",
+   "source": "Construction Week",
+   "date": "2026-12-30T08:30:00.000Z",
+   "summary": "The Indian luxury hospitality group will rebrand Sofitel Dubai The Palm as its first property outside India, with renovation works expected to begin in April 2027",
+   "image": "https://www.constructionweekonline.com/cloud/2026/12/30/Jamavar-9-1000x667.jpg",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Luxury"
+   ],
+   "direct": true,
+   "firstSeen": "2026-12-31T18:26:34.693Z"
+  },
+  {
    "id": "5f96e2bc8fbb",
    "key": "uaerealestateinvestmentsetforamoredisciplinedgrowthcyclein2027asdemand",
    "title": "UAE real estate investment set for a more disciplined growth cycle in 2027 as demand shifts towards income-generating assets: Nisus Finance",
@@ -499,6 +518,27 @@
    ],
    "direct": false,
    "firstSeen": "2026-12-30T14:26:54.649Z"
+  },
+  {
+   "id": "649165ac26ae",
+   "key": "whiledubairentseaseabudhabitenantscouldfaceincreasesofupto20in2027",
+   "title": "While Dubai rents ease, Abu Dhabi tenants could face increases of up to 20% in 2027",
+   "link": "https://www.constructionweekonline.com/news/while-dubai-rents-ease-abu-dhabi-tenants-could-face-increases-of-up-to-20-in-2027",
+   "source": "Construction Week",
+   "date": "2026-12-30T07:25:25.000Z",
+   "summary": "A new rental index framework, effective January 1, will allow landlords in Abu Dhabi to raise rents by up to 20% when renewing tenancy contracts, depending on how current rents compare with market rates",
+   "image": "https://www.constructionweekonline.com/cloud/2026/05/21/pexels-afpotography-35862332-1000x667.jpg",
+   "emirates": [
+    "Dubai",
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Market",
+    "Construction"
+   ],
+   "direct": true,
+   "firstSeen": "2026-12-31T18:26:34.693Z"
   },
   {
    "id": "d090e0751416",
@@ -574,10 +614,10 @@
    "id": "37a714bdb223",
    "key": "dubairentallawchangessettobringmorehomestomarketanddrivetenantstobuyin",
    "title": "Dubai rental law changes set to bring more homes to market and drive tenants to buy in 2027",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNejBNX0t4VThTN2FFbjM3UktrU2I0amhZSEIxNm5TbUVBbnZELXNVTXdvblQxWmF1bzVLMzBhU1Yxc3dOSlNsdXJMOG1CUk1OSU5EU0YtVUhBUndHZzNUeUY1eFNiQXQ0S3ByaHMtRkR0RDhWOFotZDVxbUU3MmFYTHhWV3BaYmpiYmFOU0hzU09IWHdiMTNaN2dOamdKS3kwZW9Qc1AwRUtrdmV6N2FoSFV3WXJDc3laR2hXTmJGQVZWU0NJYkNmbTRyX2d5VTli?oc=5",
+   "link": "https://www.arabianbusiness.com/real-estate/dubai-rental-law-changes-set-to-bring-more-homes-to-market-and-drive-tenants-to-buy-in-2027",
    "source": "Arabian Business",
    "date": "2026-12-29T18:30:00.000Z",
-   "summary": "",
+   "summary": "Dubai rental law changes could increase property listings, encourage more tenants to buy homes and attract international landlords in 2027, says betterhomes",
    "image": "",
    "emirates": [
     "Dubai"
@@ -587,7 +627,7 @@
     "Policy",
     "Market"
    ],
-   "direct": false,
+   "direct": true,
    "firstSeen": "2026-12-29T23:33:36.214Z"
   },
   {
@@ -811,6 +851,25 @@
    ],
    "direct": true,
    "firstSeen": "2026-12-29T17:57:47.249Z"
+  },
+  {
+   "id": "1b539bb036ba",
+   "key": "abudhabirentincreaserules2027newlimitsforlandlordsandtenants",
+   "title": "Abu Dhabi rent increase rules 2027: New limits for landlords and tenants",
+   "link": "https://www.arabianbusiness.com/real-estate/abu-dhabi-rent-increase-rules-2027-new-limits-for-landlords-and-tenants",
+   "source": "Arabian Business",
+   "date": "2026-12-29T12:15:59.000Z",
+   "summary": "The new changes being introduced will come into effect on January 1, 2027",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy"
+   ],
+   "direct": true,
+   "firstSeen": "2026-12-31T18:26:34.690Z"
   },
   {
    "id": "2b67d6d59c3f",
@@ -1116,7 +1175,7 @@
    "id": "ea39a874ad86",
    "key": "dubaipropertytokenisationexpandsasstakecompletesfirstdealinvolvingtwoc",
    "title": "Dubai property tokenisation expands as Stake completes first deal involving two City Walk apartments",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOTUVZQlVrQ1JLYkVFdHpiMDk0TndyNS1OVEJjQ0VwdlgxQXRlSzhkd3BwS2VSWTd0SU9vblhJWlNRMzZRdUFKU0toLWwzM25JR3JqYktHLUd1OElpR05IbWhnRVVtbGM0YmswWEh4TXJiVHJNSXI2czBfNjZmbmdhbEVGTjIta2UwdDNTY1dBRldJV0hhemVKdUFjM3NLYmRUcl9nM25Fa2RRWVdCM1QyV2VzYnFyMW1VWndGYjlERlVEdGU1NTA4Tjg2M3Y4UjZVVWtJQjJYRmJYOVc2?oc=5",
+   "link": "https://www.arabianbusiness.com/real-estate/dubai-property-tokenisation-expands-as-stake-completes-first-deal-involving-two-city-walk-apartments",
    "source": "Arabian Business",
    "date": "2026-12-28T21:47:18.000Z",
    "summary": "",
@@ -1127,7 +1186,7 @@
    "categories": [
     "Finance"
    ],
-   "direct": false,
+   "direct": true,
    "firstSeen": "2026-12-29T01:51:15.943Z"
   },
   {
