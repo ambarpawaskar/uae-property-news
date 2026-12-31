@@ -2,6 +2,7 @@
 import { SITE, ADS, EMIRATES } from "../config.mjs";
 import { themeHead } from "./themes.mjs";
 import { BASE_CSS, LAUNCH_CSS, THEME_BOOT, ad, adsLive, esc, safeUrl, fmt, sectionNav, footerLinks } from "./render.mjs";
+import { magShell } from "./mag-shell.mjs";
 
 
 
@@ -16,6 +17,7 @@ const url = (path) => SITE.url.replace(/\/?$/, "/") + path;
 export const isIndexable = (p) => (p.article?.paragraphs || []).join(" ").split(/\s+/).length >= 150;
 
 export function shell({ title, description, canonical, base, theme, body, jsonLd = "", updated, active = "launches", noindex = false, ogType = "article" }) {
+  if (SITE.layout === "magazine") return magShell({ title, description, canonical, base, body, jsonLd, updated, active, noindex, ogType });
   const th = themeHead(theme);
   return `<!doctype html>
 <html lang="en">

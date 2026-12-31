@@ -16,7 +16,7 @@ function page(slug, title, description, sections, updated) {
   <h1>${esc(title)}</h1>
 </section>
 <main class="wrap"><div class="body" style="padding:12px 0 40px">
-${sections.map(([h, paras]) => `${h ? `<h2 class="sec">${esc(h)}</h2>` : ""}${paras.map((p) => `<p>${p}</p>`).join("")}`).join("\n")}
+${sections.map(([h, paras]) => `${h ? `<h2 class="sec">${esc(h)}</h2>` : ""}${paras.map((p) => (p.startsWith("<ul") ? p : `<p>${p}</p>`)).join("")}`).join("\n")}
 </div></main>`;
   return shell({ title: `${title} | ${SITE.name}`, description, canonical: url(slug), base: "", theme: SITE.theme, body, updated, active: "", ogType: "website" });
 }
@@ -65,6 +65,29 @@ export function renderInfoPages(updated) {
         `Email: ${email()}`,
         "Write to us about corrections, removal requests, news tips about new launches, or advertising and partnerships.",
         "For corrections, please include the page address and what needs to change.",
+      ]],
+    ], updated),
+
+    "privacy.html": page("privacy.html", "Privacy & cookies", `How ${SITE.name} handles advertising, cookies and data.`, [
+      ["", [
+        `Last updated ${new Date(updated).toISOString().slice(0, 10)}.`,
+      ]],
+      ["What this site is", [
+        `${esc(SITE.name)} automatically gathers UAE real estate headlines from public news feeds and links to the original publishers. We do not ask you to register and we do not collect your name, email or other personal details through this site.`,
+      ]],
+      ["Advertising", [
+        "We use Google AdSense to show ads. Google and its partners use cookies and similar technologies to serve ads based on your visits to this and other websites. Google's use of advertising cookies lets it and its partners serve ads to you based on your visits to this site and/or other sites on the internet.",
+        `<ul><li>You can opt out of personalised advertising in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>.</li><li>You can opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li><li>Learn how Google uses information from sites that use its services: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li></ul>`,
+        "Where the law requires it (for example, for visitors in the EEA, UK or Switzerland), we ask for your consent before personalised ads or cookies are used.",
+      ]],
+      ["Hosting and fonts", [
+        "The site is served as static pages. Our hosting provider may keep standard server logs, such as IP address and browser type, for security. Fonts load from Google Fonts.",
+      ]],
+      ["Links to other sites", [
+        "Headlines link to third-party publishers. Their privacy practices are their own.",
+      ]],
+      ["Contact", [
+        `For questions about this policy or to request content removal, contact ${SITE.contactEmail ? `<a href="mailto:${esc(SITE.contactEmail)}">${esc(SITE.contactEmail)}</a>` : "the contact address listed on this site"}.`,
       ]],
     ], updated),
   };
