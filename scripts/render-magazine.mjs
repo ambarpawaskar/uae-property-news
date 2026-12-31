@@ -14,7 +14,7 @@ const PHOTO = {
 };
 const STORY_FALLBACK = [PHOTO.skyline, PHOTO.villa, PHOTO.beach, PHOTO.offices];
 
-const CSS = `
+export const CSS = `
 *{box-sizing:border-box}
 :root{--bg:#f4f2ed;--card:#fffdf9;--ink:#161513;--ink2:#5a564f;--rule:#e5dfd4;--accent:#0f6b5c;--gold:#c2872b;--gold-soft:#fbf3e1;--red:#e53b2c}
 html,body{background:var(--bg);overflow-x:clip}
@@ -67,7 +67,7 @@ img{display:block;max-width:100%}
 .feat .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink2)}
 .feat .foot a{color:var(--accent);font-weight:700}
 .main{display:grid;grid-template-columns:1fr 300px;gap:26px;padding-bottom:50px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card .frame{aspect-ratio:16/10}
 .card .body{padding:15px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -86,7 +86,7 @@ img{display:block;max-width:100%}
 .ad-label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}
 .ad-ph{border:1px dashed var(--rule);border-radius:10px;padding:26px;text-align:center;color:var(--ink2);font-size:12px}
 .foot-site{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--ink2);font-size:13px}
-@media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
 @media (max-width:600px){.hero{min-height:440px}.hero-body{padding:22px}.feats{grid-template-columns:1fr}.band{padding:12px}}
 `;
 
@@ -199,7 +199,7 @@ ${adsHead}
 
   <div class="sec" id="feed"><h2>Latest property news</h2><span class="meta">Updated hourly · ${esc(when(updated))}</span></div>
   <div class="main">
-    <div class="grid">${feed.map((i, n) => cardHtml(i, n)).join("")}</div>
+    <div class="cards">${feed.map((i, n) => cardHtml(i, n)).join("")}</div>
     <aside class="side">
       <div class="adbox">
         <span class="badge gold">Sponsored</span>
