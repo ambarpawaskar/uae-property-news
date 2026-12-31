@@ -10,6 +10,7 @@ import { updateLaunches } from "./launches.mjs";
 import { renderLaunchIndex, renderProject, relatedTo, isIndexable } from "./render-launches.mjs";
 import { renderInfoPages } from "./render-info.mjs";
 import { renderSectionPages } from "./render-sections.mjs";
+import { renderGuides } from "./render-guides.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const DATA_FILE = join(ROOT, "data", "news.json");
@@ -161,8 +162,12 @@ for (const sec of sections) {
   await mkdir(join(OUT_DIR, sec.path, ".."), { recursive: true });
   await writeFile(join(OUT_DIR, sec.path), sec.html);
 }
+// Buying guides: guides/*.md -> /guides/<name>.html, plus the /guides/ index.
+const guidePages = await renderGuides(updated);
+await mkdir(join(OUT_DIR, "guides"), { recursive: true });
+for (const g of guidePages) await writeFile(join(OUT_DIR, g.path), g.html);
 // Only substantial pages go in the sitemap; thin launch pages are also marked noindex.
-const urls = [[base, updated], [base + "launches/", updated], ...["about.html", "editorial-policy.html", "contact.html"].map((f) => [base + f, updated]), ...sections.filter((sec) => sec.count).map((sec) => [base + sec.path, updated]), ...launches.filter(isIndexable).map((l) => [`${base}launches/${l.slug}.html`, l.article?.generatedAt || l.updated])];
+const urls = [[base, updated], [base + "launches/", updated], ...["about.html", "editorial-policy.html", "contact.html"].map((f) => [base + f, updated]), ...sections.filter((sec) => sec.count).map((sec) => [base + sec.path, updated]), ...guidePages.map((g) => [base + g.path, updated]), ...launches.filter(isIndexable).map((l) => [`${base}launches/${l.slug}.html`, l.article?.generatedAt || l.updated])];
 await writeFile(join(OUT_DIR, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d.slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 await writeFile(join(OUT_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 await writeFile(join(OUT_DIR, "news.json"), JSON.stringify({ updated, items: items.slice(0, 200).map(({ key, direct, ...i }) => i) }));

@@ -49,6 +49,7 @@ export function magHeader({ base = "", active = "" }) {
       <h4>Browse</h4>
       <a href="${base}./"${cur("news")}>Latest news</a>
       <a class="hot-link" href="${base}launches/"${cur("launches")}>🔥 New launches</a>
+      <a href="${base}guides/"${cur("guides")}>Buying guides</a>
       <h4>Emirates</h4>
       <div class="two">${emirates}</div>
       <h4>Topics</h4>
