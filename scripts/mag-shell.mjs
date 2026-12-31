@@ -4,6 +4,7 @@
 import { SITE, ADS } from "../config.mjs";
 import { esc, adsLive, ad, footerLinks } from "./render.mjs";
 import { CSS as MAG_CSS } from "./render-magazine.mjs";
+import { magHeader, HEADER_CSS } from "./mag-header.mjs";
 
 const MAG_PAGE_CSS = `
 .crumbs{font-size:12.5px;color:var(--ink2);margin-top:26px}
@@ -78,20 +79,10 @@ export function magShell({ title, description, canonical, base = "", body, jsonL
 ${adsLive() ? `<meta name="google-adsense-account" content="${esc(ADS.client)}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS.client)}" crossorigin="anonymous"></script>` : ""}
 ${jsonLd}
-<style>${MAG_CSS}${MAG_PAGE_CSS}</style>
+<style>${MAG_CSS}${MAG_PAGE_CSS}${HEADER_CSS}</style>
 </head>
 <body>
-<header class="masthead"><div class="wrap">
-  <div>
-    <a class="brand logo" href="${base}./"><img src="${base}assets/logo.png" alt="${esc(SITE.name)}" width="64" height="64"></a>
-    <div class="tagline">${esc(SITE.tagline)}</div>
-  </div>
-  <nav class="nav" aria-label="Sections">
-    <a class="hot" href="${base}launches/"${active === "launches" ? ' aria-current="page"' : ""}>🔥 New launches</a>
-    <a href="${base}./#feed">Latest</a>
-    <a href="${base}feed.xml">RSS</a>
-  </nav>
-</div></header>
+${magHeader({ base, active })}
 <div class="wrap">${ad("header", "ad-header", "Header · responsive leaderboard")}</div>
 ${body}
 <footer class="foot-site"><div class="wrap">${footerLinks(base)} · © ${new Date(updated).getUTCFullYear()} ${esc(SITE.name)}</div></footer>
