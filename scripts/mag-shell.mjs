@@ -7,6 +7,7 @@ import { CSS as MAG_CSS } from "./render-magazine.mjs";
 
 const MAG_PAGE_CSS = `
 .crumbs{font-size:12.5px;color:var(--ink2);margin-top:26px}
+.logo img{display:block;width:auto;height:92px}
 .crumbs a:hover,.all:hover,.ll a:hover,.srcs a:hover,.lcard h2 a:hover{text-decoration:underline}
 .page-head h1{font:600 clamp(32px,4.6vw,52px)/1.08 Newsreader,Georgia,serif;letter-spacing:-.02em;margin:12px 0 10px;max-width:900px}
 .dek{font-size:16.5px;color:var(--ink2);max-width:720px;margin:0 0 12px}
@@ -51,7 +52,7 @@ aside h4{margin:0 0 10px;font:700 11px Inter,sans-serif;text-transform:uppercase
 .ll span{display:block;font-size:12.5px;color:var(--ink2)}
 .all{font:600 12.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 @media (max-width:940px){.lgrid{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
-@media (max-width:600px){.lgrid{grid-template-columns:1fr}.search{min-width:0;width:100%}.facts th{width:120px}.body p{font-size:17px}}
+@media (max-width:600px){.logo img{height:72px}.lgrid{grid-template-columns:1fr}.search{min-width:0;width:100%}.facts th{width:120px}.body p{font-size:17px}}
 `;
 
 // Lazy ad loader (same rules as the homepage: only fill slots that are on screen).
@@ -69,6 +70,7 @@ export function magShell({ title, description, canonical, base = "", body, jsonL
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}" href="${base}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +83,7 @@ ${jsonLd}
 <body>
 <header class="masthead"><div class="wrap">
   <div>
-    <a class="brand" href="${base}./">${esc(SITE.name).replace(/(\S+)$/, "<span>$1</span>")}</a>
+    <a class="brand logo" href="${base}./"><img src="${base}assets/logo.png" alt="${esc(SITE.name)}" width="64" height="64"></a>
     <div class="tagline">${esc(SITE.tagline)}</div>
   </div>
   <nav class="nav" aria-label="Sections">

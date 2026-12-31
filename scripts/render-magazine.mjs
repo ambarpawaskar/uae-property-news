@@ -39,6 +39,7 @@ img{display:block;max-width:100%}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
 .nav a{font:600 12.5px Inter,sans-serif;padding:7px 13px;border-radius:99px;background:#fff;border:1px solid var(--rule)}
 .nav a.hot{background:linear-gradient(135deg,#ff8a1f,#e53b2c);color:#fff;border-color:transparent}
+.brand.logo img{height:92px;width:auto}
 .hero{position:relative;margin-top:6px;min-height:520px;border-radius:18px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background:#0d1012}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,14,.5) 0%,rgba(10,12,14,.2) 40%,rgba(10,12,14,.88) 100%)}
@@ -87,7 +88,7 @@ img{display:block;max-width:100%}
 .ad-ph{border:1px dashed var(--rule);border-radius:10px;padding:26px;text-align:center;color:var(--ink2);font-size:12px}
 .foot-site{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--ink2);font-size:13px}
 @media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
-@media (max-width:600px){.hero{min-height:440px}.hero-body{padding:22px}.feats{grid-template-columns:1fr}.band{padding:12px}}
+@media (max-width:600px){.brand.logo img{height:72px}.hero{min-height:440px}.hero-body{padding:22px}.feats{grid-template-columns:1fr}.band{padding:12px}}
 `;
 
 const when = (iso) => fmt(iso, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -160,6 +161,7 @@ export function renderMagazine(items, updated, launches = []) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(SITE.name)}: Dubai & UAE Real Estate News</title>
 <meta name="description" content="${esc(SITE.tagline)}">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,7 +173,7 @@ ${adsHead}
 <header class="masthead">
   <div class="wrap">
     <div>
-      <a class="brand" href="./">UAE Property <span>Wire</span></a>
+      <a class="brand logo" href="./"><img src="assets/logo.png" alt="UAE Property Wire" width="64" height="64"></a>
       <div class="tagline">${esc(SITE.tagline)}</div>
     </div>
     <nav class="nav" aria-label="Sections">
