@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:20:20.089Z",
+ "updated": "2026-12-31T17:52:10.860Z",
  "items": [
   {
    "id": "e03c2159f46c",
@@ -137,6 +137,25 @@
    ],
    "direct": false,
    "firstSeen": "2026-12-31T10:48:48.619Z"
+  },
+  {
+   "id": "31f54360340e",
+   "key": "dubaiintroducesnewpropertyrentalandevictionrules",
+   "title": "Dubai Introduces New Property Rental and Eviction Rules",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5PR1d4OTF4a2Z1MHFiVWh1TUNaNU9rM01DUjhNa19hcGh2NXVuTjc2RXlGZ05RYktLaEVxM1RlWE91dUpMVW1RQ1hlaHR2ZnZlLUlOQW5TcFhaUm9EbDhWZGhiU0RoTXhDUnFHM2FuYjFOUHhQcHBid0paVFYtSG8?oc=5",
+   "source": "logos-pres",
+   "date": "2026-12-31T06:35:41.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Rentals",
+    "Policy"
+   ],
+   "direct": false,
+   "firstSeen": "2026-12-31T17:52:10.854Z"
   },
   {
    "id": "d6224d6c252a",
