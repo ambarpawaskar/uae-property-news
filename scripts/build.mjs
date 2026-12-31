@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { SITE, ADS, LAUNCHES, FEEDS, PROPERTY_RE, UAE_RE, EXCLUDE_RE, EMIRATES, CATEGORIES } from "../config.mjs";
-import { renderPage, renderRss, renderPrivacy, adsLive } from "./render.mjs";
+import { renderPage, renderRss, adsLive } from "./render.mjs";
 import { renderMagazine } from "./render-magazine.mjs";
 import { updateLaunches } from "./launches.mjs";
 import { renderLaunchIndex, renderProject, relatedTo, isIndexable } from "./render-launches.mjs";
@@ -160,7 +160,6 @@ await writeFile(join(OUT_DIR, "sitemap.xml"), `<?xml version="1.0" encoding="UTF
 await writeFile(join(OUT_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 await writeFile(join(OUT_DIR, "news.json"), JSON.stringify({ updated, items: items.slice(0, 200).map(({ key, direct, ...i }) => i) }));
 await writeFile(join(OUT_DIR, "feed.xml"), renderRss(items.slice(0, 50), updated));
-await writeFile(join(OUT_DIR, "privacy.html"), renderPrivacy(updated));
 // Static photos used by the layout (copied from assets/ into the site).
 await mkdir(join(OUT_DIR, "assets"), { recursive: true });
 for (const f of (await readdir(join(ROOT, "assets")))) await writeFile(join(OUT_DIR, "assets", f), await readFile(join(ROOT, "assets", f)));
