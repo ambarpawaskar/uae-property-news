@@ -2,6 +2,7 @@
 title: The Real Cost of Buying Property in Dubai and Abu Dhabi: A Complete Buyer's Guide
 description: What to budget beyond the advertised price when buying in Dubai or Abu Dhabi, with worked examples for AED 1M, 2M and 3M.
 category: Buying Guides
+image: photo-01.jpg
 last_reviewed: 1 January 2027
 ---
 
