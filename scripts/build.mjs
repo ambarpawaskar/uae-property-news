@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { SITE, ADS, LAUNCHES, FEEDS, PROPERTY_RE, UAE_RE, EXCLUDE_RE, EMIRATES, CATEGORIES } from "../config.mjs";
 import { renderPage, renderRss, renderPrivacy, adsLive } from "./render.mjs";
+import { renderMagazine } from "./render-magazine.mjs";
 import { updateLaunches } from "./launches.mjs";
 import { renderLaunchIndex, renderProject, relatedTo, isIndexable } from "./render-launches.mjs";
 import { renderInfoPages } from "./render-info.mjs";
@@ -146,7 +147,9 @@ await mkdir(join(OUT_DIR, "launches"), { recursive: true });
 await writeFile(join(OUT_DIR, "launches", "index.html"), renderLaunchIndex(launches, updated));
 for (const l of launches) await writeFile(join(OUT_DIR, "launches", `${l.slug}.html`), renderProject(l, relatedTo(l, launches), updated));
 
-await writeFile(join(OUT_DIR, "index.html"), renderPage(items.slice(0, SITE.renderItems), updated, SITE.theme, launches));
+await writeFile(join(OUT_DIR, "index.html"), SITE.layout === "magazine"
+  ? renderMagazine(items.slice(0, SITE.renderItems), updated, launches)
+  : renderPage(items.slice(0, SITE.renderItems), updated, SITE.theme, launches));
 
 // Sitemap + robots so search engines find every project page.
 const base = SITE.url.replace(/\/?$/, "/");
