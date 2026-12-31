@@ -1,6 +1,6 @@
 // Fetch feeds → normalise → filter → tag → dedupe → merge archive → render site.
 // Zero dependencies. Requires Node 20+.
-import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { SITE, ADS, LAUNCHES, FEEDS, PROPERTY_RE, UAE_RE, EXCLUDE_RE, EMIRATES, CATEGORIES } from "../config.mjs";
@@ -161,6 +161,9 @@ await writeFile(join(OUT_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: 
 await writeFile(join(OUT_DIR, "news.json"), JSON.stringify({ updated, items: items.slice(0, 200).map(({ key, direct, ...i }) => i) }));
 await writeFile(join(OUT_DIR, "feed.xml"), renderRss(items.slice(0, 50), updated));
 await writeFile(join(OUT_DIR, "privacy.html"), renderPrivacy(updated));
+// Static photos used by the layout (copied from assets/ into the site).
+await mkdir(join(OUT_DIR, "assets"), { recursive: true });
+for (const f of (await readdir(join(ROOT, "assets")))) await writeFile(join(OUT_DIR, "assets", f), await readFile(join(ROOT, "assets", f)));
 if (adsLive()) await writeFile(join(OUT_DIR, "ads.txt"), `google.com, ${ADS.client.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`);
 if (SITE.domain) await writeFile(join(OUT_DIR, "CNAME"), SITE.domain + "\n");
 
