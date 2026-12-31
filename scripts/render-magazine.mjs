@@ -5,7 +5,7 @@
 // real story or launch is marked "Illustrative", so no stock photo passes as the story's own.
 import { SITE, ADS } from "../config.mjs";
 import { esc, safeUrl, fmt, ad, adsLive, footerLinks } from "./render.mjs";
-import { magHeader, HEADER_CSS } from "./mag-header.mjs";
+import { magHeader, HEADER_CSS, slug } from "./mag-header.mjs";
 
 const PHOTO = {
   skyline: "assets/photo-01.jpg",
@@ -81,6 +81,9 @@ img{display:block;max-width:100%}
 .box h4{margin:0 0 10px;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2)}
 .box div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rule);font-size:13px}
 .box div:last-child{border-bottom:0}
+.box a{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--ink)}
+.box a:last-child{border-bottom:0}
+.box a:hover{color:var(--accent)}
 .adbox{background:var(--card);border:1.5px dashed #d8cfbd;border-radius:12px;padding:22px;text-align:center}
 .adbox strong{display:block;font:600 19px/1.2 Newsreader,Georgia,serif;margin:8px 0 6px}
 .adbox p{margin:0 0 12px;font-size:12.5px;color:var(--ink2)}
@@ -148,7 +151,7 @@ export function renderMagazine(items, updated, launches = []) {
   const counts = {};
   for (const i of items.slice(0, 200)) for (const e of i.emirates || []) counts[e] = (counts[e] || 0) + 1;
   const emirateRows = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6)
-    .map(([n, c]) => `<div><span>${esc(n)}</span><b>${c} stories</b></div>`).join("");
+    .map(([n, c]) => `<a href="emirates/${slug(n)}.html"><span>${esc(n)}</span><b>${c} stories</b></a>`).join("");
   const launchList = [...launches].sort((a, b) => (b.updated || "").localeCompare(a.updated || "")).slice(0, 3);
   const adsHead = adsLive()
     ? `<meta name="google-adsense-account" content="${esc(ADS.client)}">
