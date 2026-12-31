@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:42:50.468Z",
+ "updated": "2026-12-31T21:07:49.345Z",
  "items": [
   {
    "id": "e03c2159f46c",
@@ -85,6 +85,22 @@
    ],
    "direct": true,
    "firstSeen": "2026-12-31T10:48:48.616Z"
+  },
+  {
+   "id": "73cadef2ba6f",
+   "key": "acommitmentfulfilledarifdevelopmentsbeginsvillahandoversatkabbalihills",
+   "title": "A commitment fulfilled: Arif Developments begins villa handovers at Kabbali Hills in Ajman",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPTTd5R2p5RnozSHlfQnhvVERCWmpTTThBVm1HSlBDT1lIaDhtemtFbmNNeUhQNHJfYnFDbEVMRFgxMmZ2LVI3c2FBWEktSFhESmlnZ0hsLUc4WGRYVDM3WUk2aEwyNFN1dkdGY1c3VTlBSUYwWV92bnpMdE1GZ3RQdzBac3RzbjRMMjBubF8xbl8xeDJMUWdkWE5DWWQ4cFZET05XUUVVMTFZVFM5QXplaHdLVUJQMzRkMGhfLThINHFxRmE4MWlEaktfUdIB2wFBVV95cUxQa3IwM1dXWXI4TjZYRVdFelRlLWFEY0pyRG56UFFJZW9XM0VBVDNyUGRGMlhHMlVsUG1xeDdrblI5N2VhNkhiY2xPZF94N1hoVWFFUExBa1VLVTdlSDQzSGp3aVlHa0JZZmpld1NNYUhWd0VNOVIxY3FZRlJ3TWh6NmFLTzVQelhvUExBdkM5STFWelVMcjFZZWxRUExQVUhEclpPeXhScm1FTEh1amxjZkVHaktLTTB0dlZxRW9NOU8zNmM4SmM4OGpWUFdUR09GVUJCU0JRdlQzMXc?oc=5",
+   "source": "Gulf News",
+   "date": "2026-12-31T09:05:16.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Ajman"
+   ],
+   "categories": [],
+   "direct": false,
+   "firstSeen": "2026-12-31T21:07:49.337Z"
   },
   {
    "id": "1a574f10b5b8",
@@ -6040,20 +6056,6 @@
    ],
    "direct": false,
    "firstSeen": "2026-12-03T18:55:12.373Z"
-  },
-  {
-   "id": "b5acc190df61",
-   "key": "oswalagromillsapprovesacquisitionof57stakeinuaerealestateentity",
-   "title": "Oswal Agro Mills approves acquisition of 57% stake in UAE real estate entity",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQUUZDV3RvNTgwYzkwcGVrbjJKbmxpNzdXSTVzUl9XTVFkUVRjNTZxenhCY3JkZXM0LTBtanRTSFlLZndaYTlRLWR3MUNfRkpDS1c1UUVUeTk4c0FSV1ByQVpLcGdrT211Q2RjQ0gzTU5xcGpQN2lUMkVYaGJ4czg0X2ZESk9UeHRIUnUzOTg5blF4VThVRmU0Q0R6ZVBvZEhwTy1Ic29vc1haSmNYUVZnU21FbDJGUlI1SXZhXzllWnBXMUxrQXl3?oc=5",
-   "source": "PropNewsTime",
-   "date": "2026-12-01T20:04:48.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [],
-   "categories": [],
-   "direct": false,
-   "firstSeen": "2026-12-03T18:55:12.372Z"
   }
  ]
 }
