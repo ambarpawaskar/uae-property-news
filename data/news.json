@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:12:25.568Z",
+ "updated": "2026-12-31T17:10:02.636Z",
  "items": [
   {
    "id": "e03c2159f46c",
@@ -85,6 +85,22 @@
    ],
    "direct": true,
    "firstSeen": "2026-12-31T10:48:48.616Z"
+  },
+  {
+   "id": "1a574f10b5b8",
+   "key": "browsingpropertyoverboxingdaysevenquestionsbritishbuyersaskaboutbuying",
+   "title": "Browsing Property Over Boxing Day? Seven Questions British Buyers Ask About Buying In Dubai",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOOVM4V0NKbE9VR05Eclgxbk9aNURwM0MyZGNEdTFURm5DaDJaZHVsUjVaYjZ2ajlnTXp6elRJOHVKb2Q3VFR6ek5JQnJZMXNnVW9BVXRPODdnZjJZQUdmaC1GOFUxRmVrc011V2xYMERFTWZaTzZUNVlnVTZTYnN5bUxtbThtUk9neHh2bjNLX3VmWlV0RVhYTHotWnRUWlpMdDl5ZTVfTmZWZ1Vkd1k5UnVub1U3TGpEZjU3RXVVNVVMY0NOdVdaT0lzZ2Ztb09FaG5QYUFJanNvN0dRSnhFLXJtVHlIajJDcEhWbg?oc=5",
+   "source": "Allsopp & Allsopp",
+   "date": "2026-12-31T08:56:35.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [],
+   "direct": false,
+   "firstSeen": "2026-12-31T17:10:02.627Z"
   },
   {
    "id": "c2bc67c06baa",
@@ -5960,22 +5976,6 @@
    "categories": [],
    "direct": false,
    "firstSeen": "2026-12-03T18:55:12.372Z"
-  },
-  {
-   "id": "10ce69c05a61",
-   "key": "sobharealtypartnerswithneopayondigitalpaymentsintheuae",
-   "title": "Sobha Realty partners with NEOPAY on digital payments in the UAE",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcXVhdXc5YzF2WGppbVJ1VjRsRnN5YXhpY0tKMm1DRDlZYlExNWt1TV83bmpwOXpveC1iRzROcnpPSXl5bEdLeGJGWTJQUDFlUWd5Y3FKTVV3OXZ5dlFRamJ0dzhnUTlTVGZSXy1WV2c1VERmcUdFdmxqNUk1Q1IwLUdsZTFvaVNwVTJ4d0dGcEJpQTB1ZzBuZTROWDc2VzZmbVJZ?oc=5",
-   "source": "The Paypers",
-   "date": "2026-12-01T17:06:52.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [],
-   "categories": [
-    "Developers"
-   ],
-   "direct": false,
-   "firstSeen": "2026-12-03T18:55:12.373Z"
   }
  ]
 }
