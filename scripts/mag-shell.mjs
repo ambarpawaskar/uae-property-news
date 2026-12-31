@@ -32,11 +32,12 @@ const MAG_PAGE_CSS = `
 .when{font-size:11.5px;color:var(--ink2);margin-top:auto;padding-top:10px;border-top:1px solid var(--rule)}
 .empty{display:none;text-align:center;color:var(--ink2);padding:40px 0}
 .empty-state{text-align:center;color:var(--ink2);padding:60px 0}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;padding:20px 0 50px;align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;padding-top:20px;padding-bottom:50px;align-items:start}
 .facts{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;font-size:14px;margin:6px 0 24px}
 .facts th,.facts td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
 .facts th{width:190px;color:var(--ink2);font-weight:600}
 .facts tr:last-child th,.facts tr:last-child td{border-bottom:0}
+.info-body{padding-top:12px;padding-bottom:40px}
 .body p{font:18px/1.7 Newsreader,Georgia,serif;margin:0 0 16px;color:var(--ink)}
 .body ul{font:18px/1.7 Newsreader,Georgia,serif;margin:0 0 16px;padding-left:22px}
 .body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
