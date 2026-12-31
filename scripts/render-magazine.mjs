@@ -5,6 +5,7 @@
 // real story or launch is marked "Illustrative", so no stock photo passes as the story's own.
 import { SITE, ADS } from "../config.mjs";
 import { esc, safeUrl, fmt, ad, adsLive, footerLinks } from "./render.mjs";
+import { magHeader, HEADER_CSS } from "./mag-header.mjs";
 
 const PHOTO = {
   skyline: "assets/photo-01.jpg",
@@ -124,8 +125,8 @@ function launchCard(l, i) {
 </article>`;
 }
 
-function cardHtml(i, n) {
-  const fallback = STORY_FALLBACK[n % STORY_FALLBACK.length];
+export function cardHtml(i, n, base = "") {
+  const fallback = base + STORY_FALLBACK[n % STORY_FALLBACK.length];
   const img = i.image
     ? `<img src="${esc(safeUrl(i.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" ${fallbackOnError(fallback)}>`
     : `<img src="${fallback}" alt="Illustrative image" loading="lazy">`;
@@ -167,22 +168,10 @@ export function renderMagazine(items, updated, launches = []) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 ${adsHead}
-<style>${CSS}</style>
+<style>${CSS}${HEADER_CSS}</style>
 </head>
 <body>
-<header class="masthead">
-  <div class="wrap">
-    <div>
-      <a class="brand logo" href="./"><img src="assets/logo.png" alt="UAE Property Wire" width="64" height="64"></a>
-      <div class="tagline">${esc(SITE.tagline)}</div>
-    </div>
-    <nav class="nav" aria-label="Sections">
-      <a class="hot" href="launches/">🔥 New launches</a>
-      <a href="#feed">Latest</a>
-      <a href="feed.xml">RSS</a>
-    </nav>
-  </div>
-</header>
+${magHeader({ active: "news" })}
 
 <main class="wrap">
   ${lead ? heroHtml(lead) : ""}
