@@ -35,8 +35,8 @@ export const ADS = {
                    //    so ads stay beside the site's own content. Raise to ~3 once AdSense has approved the site.
 };
 
-const gnews = (q) =>
-  `https://news.google.com/rss/search?q=${encodeURIComponent(q + " when:3d")}&hl=en-AE&gl=AE&ceid=AE:en`;
+const gnews = (q, days = 3) =>
+  `https://news.google.com/rss/search?q=${encodeURIComponent(q + ` when:${days}d`)}&hl=en-AE&gl=AE&ceid=AE:en`;
 
 // type "direct": publisher feed, already property-focused → only UAE filter applied
 // type "general": broad business feed → must match property AND UAE keywords
@@ -57,6 +57,21 @@ export const FEEDS = [
   { name: "Google News", type: "search", url: gnews('Dubai rent OR rental prices UAE') },
   { name: "Google News", type: "search", url: gnews('UAE mortgage home loan') },
   { name: "Google News", type: "search", url: gnews('Emaar OR Aldar OR Damac OR Nakheel OR Sobha OR Binghatti') },
+
+  // One search per major developer, so each gets its own share of the feed.
+  { name: "Google News", type: "search", url: gnews('"Emaar" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Aldar" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"DAMAC" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Nakheel" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Sobha" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Binghatti" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Azizi" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Ellington" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Meraas" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Danube" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Omniyat" property', 14) },
+  { name: "Google News", type: "search", url: gnews('"Select Group" property', 14) },
+  { name: "Sobha Realty", type: "general", url: "https://www.sobha.com/feed/" },
 ];
 
 export const PROPERTY_RE =
