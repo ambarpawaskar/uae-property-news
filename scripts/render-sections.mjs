@@ -2,7 +2,7 @@
 // Each lists the stories tagged with that emirate or topic, using the home page's cards.
 import { SITE, EMIRATES, CATEGORIES } from "../config.mjs";
 import { esc } from "./render.mjs";
-import { cardHtml } from "./render-magazine.mjs";
+import { cardHtml, makePhotoPool } from "./render-magazine.mjs";
 import { magShell } from "./mag-shell.mjs";
 import { slug } from "./mag-header.mjs";
 
@@ -22,7 +22,7 @@ function sectionPage({ kind, name, items, updated }) {
 </section>
 <main class="wrap">
   ${stories.length
-    ? `<div class="cards" style="margin:24px 0 50px">${stories.map((i, k) => cardHtml(i, k, "../")).join("")}</div>`
+    ? `<div class="cards" style="margin:24px 0 50px">${(() => { const pool = makePhotoPool("../"); return stories.map((i, k) => cardHtml(i, k, "../", pool)).join(""); })()}</div>`
     : `<div class="empty-state">No ${esc(name)} stories yet. This page fills in automatically as new reports arrive.</div>`}
 </main>`;
   return magShell({
