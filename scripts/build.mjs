@@ -1,6 +1,7 @@
 // Fetch feeds → normalise → filter → tag → dedupe → merge archive → render site.
 // Zero dependencies. Requires Node 20+.
 import { renderArchive } from "./render-archive.mjs";
+import { loadPhotoCache, savePhotoCache, photosFor, queryFor } from "./photos.mjs";
 import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -142,6 +143,11 @@ const updated = new Date().toISOString();
 await mkdir(join(ROOT, "data"), { recursive: true });
 await mkdir(OUT_DIR, { recursive: true });
 await writeFile(DATA_FILE, JSON.stringify({ updated, items }, null, 1));
+// Photos for recent stories with no image of their own (cached; not saved into the archive file).
+const PHOTO_FILE = join(ROOT, "data", "photos.json");
+const photoCache = await loadPhotoCache(PHOTO_FILE);
+for (const i of items.slice(0, 120)) if (!i.image) i.photos = await photosFor(queryFor(i), photoCache);
+await savePhotoCache(PHOTO_FILE, photoCache);
 // New Launches: launch-search results plus launch stories already in the news stream.
 const launchItems = launchRaw.map((r) => normalise(r, new Date(Date.now() - 30 * 864e5))).filter(Boolean);
 const launches = await updateLaunches(join(ROOT, "data", "launches.json"), [...launchItems, ...items]);
@@ -173,7 +179,7 @@ for (const g of guidePages) await writeFile(join(OUT_DIR, g.path), g.html);
 const urls = [[base, updated], [base + "archive.html", updated], [base + "launches/", updated], ...["about.html", "editorial-policy.html", "contact.html"].map((f) => [base + f, updated]), ...sections.filter((sec) => sec.count).map((sec) => [base + sec.path, updated]), ...guidePages.map((g) => [base + g.path, updated]), ...launches.filter(isIndexable).map((l) => [`${base}launches/${l.slug}.html`, l.article?.generatedAt || l.updated])];
 await writeFile(join(OUT_DIR, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d.slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 await writeFile(join(OUT_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
-await writeFile(join(OUT_DIR, "news.json"), JSON.stringify({ updated, items: items.slice(0, 200).map(({ key, direct, ...i }) => i) }));
+await writeFile(join(OUT_DIR, "news.json"), JSON.stringify({ updated, items: items.slice(0, 200).map(({ key, direct, photos, ...i }) => i) }));
 await writeFile(join(OUT_DIR, "feed.xml"), renderRss(items.slice(0, 50), updated));
 // Static photos used by the layout (copied from assets/ into the site).
 await mkdir(join(OUT_DIR, "assets"), { recursive: true });

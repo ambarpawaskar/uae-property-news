@@ -23,6 +23,12 @@ export function makePhotoPool(base = "") {
   return {
     take() { const src = free.shift(); return src ? base + src : null; },
     claim(url) { if (!url || seen.has(url)) return false; seen.add(url); return true; },
+  // First candidate photo not yet used on this page.
+  pickFrom(list = []) {
+    const hit = list.find((c) => c.url && !seen.has(c.url));
+    if (hit) seen.add(hit.url);
+    return hit || null;
+  },
   };
 }
 const placeholder = (label) => `<div class="frame ph" data-ph="${esc(label)}"></div>`;
@@ -116,6 +122,19 @@ img{display:block;max-width:100%}
 .ad-ph{border:1px dashed var(--rule);border-radius:10px;padding:26px;text-align:center;color:var(--ink2);font-size:12px}
 .foot-site{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--ink2);font-size:13px}
 @media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
+.frame .credit{position:absolute;left:12px;bottom:10px;z-index:3;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 10.5px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:99px}
+.frame .credit a{color:#fff;text-decoration:underline}
+.ticker-bar{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin:18px 0 0;overflow:hidden}
+.tk-label{flex:0 0 auto;font:700 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red);padding:4px 10px;border-radius:99px}
+.tk-viewport{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tk 90s linear infinite}
+.tk-track>div{display:flex;align-items:center;white-space:nowrap}
+.tk-track a{font:500 13.5px Inter,sans-serif;color:var(--ink);padding-right:8px}
+.tk-track a:hover{color:var(--accent)}
+.tk-sep{color:var(--gold);padding:0 16px}
+.tk-viewport:hover .tk-track{animation-play-state:paused}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
 .ad-reserved{display:flex;align-items:center;justify-content:center;min-height:250px;border:1px dashed var(--rule);border-radius:14px;background:#faf7f0;color:var(--ink2);font-size:12px}
 .ad-feed{grid-column:1/-1;min-height:140px}
 .m-only{display:none}
@@ -139,6 +158,13 @@ const when = (iso) => fmt(iso, { day: "numeric", month: "short", hour: "2-digit"
 const ext = (href) => (href ? ` href="${esc(safeUrl(href))}" target="_blank" rel="noopener nofollow"` : ` href="#"`);
 // If a feed photo is missing or blocked, drop back to an illustrative photo instead of an empty box.
 const fallbackOnError = (src) => `onerror="this.onerror=null;this.src='${src}'"`;
+
+// Scrolling strip of the latest headlines, placed under the masthead. Pauses on hover.
+function tickerHtml(list) {
+  if (!list.length) return "";
+  const one = list.map((i) => `<a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener nofollow">${esc(i.title)}</a>`).join('<span class="tk-sep">•</span>');
+  return `<div class="ticker-bar" role="region" aria-label="Latest headlines"><span class="tk-label">Latest</span><div class="tk-viewport"><div class="tk-track"><div>${one}<span class="tk-sep">•</span></div><div aria-hidden="true">${one}<span class="tk-sep">•</span></div></div></div></div>`;
+}
 
 function heroHtml(lead, pool) {
   const own = lead.image && pool.claim(lead.image);
@@ -175,9 +201,13 @@ function launchCard(l, pool) {
 
 export function cardHtml(i, n, base = "", pool = makePhotoPool(base)) {
   const own = i.image && pool.claim(i.image);
-  const stock = own ? null : pool.take();
+  const found = own ? null : pool.pickFrom(i.photos);
+  const stock = own || found ? null : pool.take();
+  const phOnError = `onerror="this.parentNode.classList.add('ph');this.parentNode.dataset.ph='${esc(i.emirates?.[0] || "UAE")}';this.remove();this.parentNode.querySelector('.credit')?.remove()"`;
   const frame = own
-    ? `<div class="frame"><img src="${esc(safeUrl(i.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.parentNode.dataset.ph='${esc(i.emirates?.[0] || "UAE")}';this.remove()"></div>`
+    ? `<div class="frame"><img src="${esc(safeUrl(i.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" ${phOnError}></div>`
+    : found
+      ? `<div class="frame"><img src="${esc(safeUrl(found.url))}" alt="Illustrative image" loading="lazy" referrerpolicy="no-referrer" ${phOnError}><span class="illus">Illustrative</span><span class="credit">Photo: <a href="${esc(safeUrl(found.page))}" target="_blank" rel="noopener">${esc(found.creator)}</a> · ${esc(found.license)}</span></div>`
     : stock
       ? `<div class="frame"><img src="${stock}" alt="Illustrative image" loading="lazy"><span class="illus">Illustrative</span></div>`
       : placeholder(i.emirates?.[0] || "UAE");
@@ -240,6 +270,7 @@ ${adsHead}
 ${magHeader({ active: "news" })}
 
 <main class="wrap">
+  ${tickerHtml(items.slice(0, 12))}
   ${heroOut}
 
   <div class="band">
