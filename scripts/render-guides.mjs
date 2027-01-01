@@ -32,6 +32,8 @@ const GUIDE_CSS = `.ad{display:flex;flex-direction:column;align-items:center;jus
 .guide-hero{margin:22px 0 26px}
 .guide-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
 .guide-hero figcaption{font-size:12px;color:var(--ink2);margin-top:8px}
+.guide-video{position:relative;width:100%;aspect-ratio:16/9;margin:0 0 26px;border-radius:18px;overflow:hidden;background:#000}
+.guide-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gcard-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:6px}
 `;
 
@@ -129,6 +131,8 @@ function withInArticleAds(html) {
 }
 
 function guidePage(g, others, updated) {
+  const ytId = /^[A-Za-z0-9_-]{11}$/.test(g.meta.video || "") ? g.meta.video : "";
+  const dateISO = g.meta.last_reviewed && !isNaN(new Date(g.meta.last_reviewed)) ? new Date(g.meta.last_reviewed).toISOString().slice(0, 10) : "";
   const title = g.meta.title || g.slug;
   const desc = g.meta.description || "";
   const body = `
@@ -141,6 +145,7 @@ function guidePage(g, others, updated) {
 <main class="wrap grid">
   <article class="guide body">
     <figure class="guide-hero"><img src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="${esc(title)}: illustrative photo" width="1200" height="675"><figcaption>Illustrative image</figcaption></figure>
+    ${ytId ? `<div class="guide-video"><iframe src="https://www.youtube-nocookie.com/embed/${ytId}" title="${esc(title)}: video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>` : ""}
     ${withInArticleAds(g.html)}
   </article>
   <aside>
@@ -163,6 +168,8 @@ function guidePage(g, others, updated) {
         { "@type": "ListItem", position: 1, name: "Home", item: root },
         { "@type": "ListItem", position: 2, name: "Guides", item: `${root}guides/` },
         { "@type": "ListItem", position: 3, name: title, item: pageUrl } ] },
+      ...(ytId ? [{ "@type": "VideoObject", name: title, description: desc, thumbnailUrl: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+        ...(dateISO ? { uploadDate: dateISO } : {}), embedUrl: `https://www.youtube-nocookie.com/embed/${ytId}`, contentUrl: `https://www.youtube.com/watch?v=${ytId}` }] : []),
     ] }).replace(/</g, "\\u003c")}</script>`;
   return magShell({
     title: `${title} | ${SITE.name}`,
