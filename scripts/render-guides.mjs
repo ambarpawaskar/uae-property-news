@@ -8,7 +8,15 @@ import { magShell } from "./mag-shell.mjs";
 
 const GUIDES_DIR = new URL("../guides/", import.meta.url);
 
-const GUIDE_CSS = `
+const GUIDE_CSS = `.ad{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ad-label{align-self:stretch;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);text-align:center;margin-bottom:4px}
+.ad ins{width:100%}
+.ad-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--ink3);border-radius:4px;color:var(--ink3);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:repeating-linear-gradient(45deg,transparent 0 10px,var(--chip) 10px 20px)}
+.ad-side{min-height:270px;margin-top:18px}
+.ad-side .ad-ph{width:300px;height:250px;max-width:100%}
+.ad-article{min-height:280px;margin:28px 0}
+.ad-article .ad-ph{width:336px;height:280px;max-width:100%}
+
 .guide table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
 .guide th,.guide td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
 .guide th{font-weight:600;color:var(--ink2);background:#faf7f0}
@@ -103,6 +111,23 @@ async function loadGuides() {
   return guides;
 }
 
+// Long guides get an in-article ad slot before every third section (after the first three),
+// capped at three, so readers pass an ad on phones where the sidebar sits below the text.
+function withInArticleAds(html) {
+  const parts = html.split('<h2 class="sec">');
+  if (parts.length <= 4) return html;
+  let out = parts[0];
+  let slots = 0;
+  for (let i = 1; i < parts.length; i++) {
+    if (i % 3 === 0 && i < parts.length - 1 && slots < 3) {
+      out += ad("inArticle", "ad-article", "In-article · 336×280");
+      slots++;
+    }
+    out += '<h2 class="sec">' + parts[i];
+  }
+  return out;
+}
+
 function guidePage(g, others, updated) {
   const title = g.meta.title || g.slug;
   const desc = g.meta.description || "";
@@ -116,7 +141,7 @@ function guidePage(g, others, updated) {
 <main class="wrap grid">
   <article class="guide body">
     <figure class="guide-hero"><img src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="Illustrative photo for this guide" width="1200" height="675"><figcaption>Illustrative image</figcaption></figure>
-    ${g.html}
+    ${withInArticleAds(g.html)}
   </article>
   <aside>
     ${others.length ? `<h4>More guides</h4><ol class="ll">${others.map((o) => `<li><a href="${o.slug}.html">${esc(o.meta.title || o.slug)}</a><span>${esc(o.meta.category || "")}</span></li>`).join("")}</ol>` : ""}

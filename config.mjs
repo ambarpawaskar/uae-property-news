@@ -28,6 +28,7 @@ export const ADS = {
     sidebar: "",  // Display ad, responsive (renders 300×250). Top of the right column.
     sticky:  "",  // Display ad, vertical (300×600). Follows the reader down the sidebar. Desktop only.
     inFeed:  "",  // In-feed ad (fluid). Shows up between headlines in the story list.
+    inArticle: "", // Display ad, responsive (336×280). Between sections of long guides.
     inFeedLayoutKey: "", // AdSense gives in-feed units a layout key, e.g. "-6t+ed+2i-1n-4w"
   },
   inFeedEvery: 8,  // one in-feed ad after every N headlines…
