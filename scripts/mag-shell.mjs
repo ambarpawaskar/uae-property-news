@@ -2,7 +2,7 @@
 // plus the styles for launch pages and the About / Editorial / Contact / Privacy pages.
 // render-launches.mjs and render-info.mjs hand their pages to magShell() when SITE.layout is "magazine".
 import { SITE, ADS } from "../config.mjs";
-import { esc, adsLive, ad, footerLinks, siteJsonLd } from "./render.mjs";
+import { esc, adsLive, ad, footerLinks, siteJsonLd, analyticsHead } from "./render.mjs";
 import { CSS as MAG_CSS } from "./render-magazine.mjs";
 import { magHeader, HEADER_CSS } from "./mag-header.mjs";
 
@@ -66,6 +66,7 @@ export function magShell({ title, description, canonical, base = "", body, jsonL
   return `<!doctype html>
 <html lang="en">
 <head>
+${analyticsHead()}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
