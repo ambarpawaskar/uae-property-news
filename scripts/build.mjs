@@ -12,7 +12,9 @@ import { updateLaunches } from "./launches.mjs";
 import { renderLaunchIndex, renderProject, relatedTo, isIndexable } from "./render-launches.mjs";
 import { renderInfoPages } from "./render-info.mjs";
 import { renderSectionPages } from "./render-sections.mjs";
-import { renderGuides } from "./render-guides.mjs";
+import { renderGuides, guideHeroImages } from "./render-guides.mjs";
+import { resetImages, claimImage } from "./image-registry.mjs";
+import { loadExcerpts, saveExcerpts, fillExcerpts } from "./excerpts.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const DATA_FILE = join(ROOT, "data", "news.json");
@@ -135,9 +137,22 @@ for (const a of archive) {
 const before = byKey.size;
 for (const r of raw) { const n = normalise(r, cutoff); if (n) add(n); }
 
-const items = [...byKey.values()]
-  .sort((a, b) => b.date.localeCompare(a.date))
+// The same article can arrive under two ids; keep the first (newest) copy only.
+const dedupeByLink = (list) => { const seen = new Set(); return list.filter((i) => (seen.has(i.link) ? false : (seen.add(i.link), true))); };
+const items = dedupeByLink([...byKey.values()].sort((a, b) => b.date.localeCompare(a.date)))
   .slice(0, SITE.maxItems);
+
+// Short excerpts for stories whose feed gave no text (cached; capped per build).
+const EXCERPT_FILE = join(ROOT, "data", "excerpts.json");
+const excerptCache = await loadExcerpts(EXCERPT_FILE);
+const newExcerpts = await fillExcerpts(items, excerptCache);
+await saveExcerpts(EXCERPT_FILE, excerptCache);
+console.log(`  excerpts: ${newExcerpts} new lookups, ${items.filter((i) => i.summary).length} stories with text`);
+
+// One photo per story or page across the whole site. Guide heroes are reserved first so that
+// no news or section card can reuse them.
+resetImages();
+for (const img of await guideHeroImages()) claimImage("assets/" + img);
 
 const updated = new Date().toISOString();
 await mkdir(join(ROOT, "data"), { recursive: true });

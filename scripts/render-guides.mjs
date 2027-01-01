@@ -32,6 +32,7 @@ const GUIDE_CSS = `.ad{display:flex;flex-direction:column;align-items:center;jus
 .guide-hero{margin:22px 0 26px}
 .guide-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
 .guide-hero figcaption{font-size:12px;color:var(--ink2);margin-top:8px}
+.gthumb{display:block}
 .guide-video{position:relative;width:100%;aspect-ratio:16/9;margin:0 0 26px;border-radius:18px;overflow:hidden;background:#000}
 .guide-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gcard-img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:6px}
@@ -187,7 +188,7 @@ function guidePage(g, others, updated) {
 
 function indexPage(guides, updated) {
   const cards = guides
-    .map((g) => `<article class="lcard"><img class="gcard-img" src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="" loading="lazy"><span class="kicker">${esc(g.meta.category || "Guide")}</span><h2><a href="${g.slug}.html">${esc(g.meta.title || g.slug)}</a></h2><p>${esc(g.meta.description || "")}</p><div class="when">Last reviewed ${esc(g.meta.last_reviewed || "")}</div></article>`)
+    .map((g) => `<article class="lcard"><a class="gthumb" href="${g.slug}.html" aria-label="${esc(g.meta.title || g.slug)}" tabindex="-1"><img class="gcard-img" src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="" loading="lazy"></a><span class="kicker">${esc(g.meta.category || "Guide")}</span><h2><a href="${g.slug}.html">${esc(g.meta.title || g.slug)}</a></h2><p>${esc(g.meta.description || "")}</p><div class="when">Last reviewed ${esc(g.meta.last_reviewed || "")}</div></article>`)
     .join("");
   const body = `
 <section class="wrap page-head">
@@ -211,6 +212,10 @@ function indexPage(guides, updated) {
 }
 
 // Returns [{ path, html }] for every guide and for the /guides/ index.
+export async function guideHeroImages() {
+  return (await loadGuides()).map((g) => g.meta.image || "photo-01.jpg");
+}
+
 export async function renderGuides(updated) {
   const guides = await loadGuides();
   // Each guide should have its own hero image. Warn on repeats so they are fixed in the guide's front matter.

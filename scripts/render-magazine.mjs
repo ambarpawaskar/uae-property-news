@@ -3,6 +3,7 @@
 // Selected with SITE.layout = "magazine" in config.mjs.
 // Photos come from assets/ (copied into the site by build.mjs). Anything standing in for a
 // real story or launch is marked "Illustrative", so no stock photo passes as the story's own.
+import { claimImage } from "./image-registry.mjs";
 import { SITE, ADS } from "../config.mjs";
 import { esc, safeUrl, fmt, ad, adsLive, footerLinks, siteJsonLd, analyticsHead, analyticsBody } from "./render.mjs";
 import { magHeader, HEADER_CSS, slug } from "./mag-header.mjs";
@@ -19,16 +20,12 @@ const STORY_FALLBACK = [PHOTO.skyline, PHOTO.villa, PHOTO.beach, PHOTO.offices];
 // typographic placeholder instead of a repeat. Real publisher images are also used at most once.
 export function makePhotoPool(base = "") {
   const free = [...STORY_FALLBACK];
-  const seen = new Set();
   return {
-    take() { const src = free.shift(); return src ? base + src : null; },
-    claim(url) { if (!url || seen.has(url)) return false; seen.add(url); return true; },
-  // First candidate photo not yet used on this page.
-  pickFrom(list = []) {
-    const hit = list.find((c) => c.url && !seen.has(c.url));
-    if (hit) seen.add(hit.url);
-    return hit || null;
-  },
+    // Next stock photo not used anywhere in this build, or null (the card then gets a placeholder).
+    take() { while (free.length) { const src = free.shift(); if (claimImage(src)) return base + src; } return null; },
+    claim(url, owner) { return claimImage(url, owner); },
+    // First candidate photo not used anywhere in this build by another story.
+    pickFrom(list = [], owner) { for (const c of list) if (c.url && claimImage(c.url, owner)) return c; return null; },
   };
 }
 const placeholder = (label) => `<div class="frame ph" data-ph="${esc(label)}"></div>`;
@@ -136,6 +133,13 @@ img{display:block;max-width:100%}
 ${SEARCH_CSS}
 .frame .credit{position:absolute;left:12px;bottom:10px;z-index:3;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 10.5px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:99px}
 .frame .credit a{color:#fff;text-decoration:underline}
+.frame a.thumb{position:absolute;inset:0;z-index:1;display:block}
+.frame a.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.hero>a.thumb{position:absolute;inset:0;z-index:0;display:block}
+.hero>a.thumb img{width:100%;height:100%;object-fit:cover}
+.hero.noimg{background:#1b1b1b}
+.card .readmore{display:inline-block;margin-top:10px;font:600 13px Inter,sans-serif;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.card .readmore:hover{color:var(--ink)}
 .ticker-bar{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin:18px 0 0;overflow:hidden}
 .tk-label{flex:0 0 auto;font:700 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--red);padding:4px 10px;border-radius:99px}
 .tk-viewport{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
@@ -192,28 +196,30 @@ function tickerHtml(list) {
 }
 
 function heroHtml(lead, pool) {
-  const own = lead.image && pool.claim(lead.image);
-  const stock = own ? null : pool.take() || PHOTO.skyline;
-  const img = own
-    ? `<img src="${esc(safeUrl(lead.image))}" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()">`
-    : `<img src="${stock}" alt="Illustrative image" loading="eager">`;
-  return `<section class="hero" aria-label="Top story">
-  ${img}
+  const owner = lead.link || lead.id || lead.title;
+  const own = lead.image && pool.claim(lead.image, owner);
+  const src = own ? safeUrl(lead.image) : pool.take();
+  const img = src ? `<img src="${esc(src)}" alt="${own ? "" : esc(`Illustrative image: ${lead.title}`)}" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+  const media = img && lead.link ? `<a class="thumb" aria-label="${esc(lead.title)}"${ext(lead.link)}>${img}</a>` : img;
+  return `<section class="hero${img ? "" : " noimg"}" aria-label="Top story">
+  ${media}
   <div class="hero-body">
     <span class="badge">${lead.emirates?.[0] ? esc(lead.emirates[0]) + " · " : ""}Top story</span>
     <h1><a${ext(lead.link)}>${esc(lead.title)}</a></h1>
-    ${lead.summary ? `<p>${esc(lead.summary.slice(0, 260))}</p>` : ""}
+    ${lead.summary ? `<p>${esc(lead.summary)}</p>` : ""}
     <span class="meta">${esc(lead.source || "")} · ${esc(when(lead.date))}</span>
-    <a class="btn btn-white"${ext(lead.link)}>Read at source →</a>
+    <a class="btn btn-white"${ext(lead.link)}>Read full story at ${esc(lead.source || "the source")} →</a>
   </div>
 </section>`;
 }
 
 function launchCard(l, pool) {
   const photo = pool.take();
-  const frame = photo
-    ? `<div class="frame"><img src="${photo}" alt="Illustrative image"><span class="illus">Illustrative</span></div>`
-    : placeholder(l.emirate || "UAE");
+  const href = `launches/${esc(l.slug)}.html`;
+  const media = photo
+    ? `<a class="thumb" href="${href}" aria-label="${esc(l.project)}"><img src="${photo}" alt="Illustrative image: ${esc(l.project)}"></a><span class="illus">Illustrative</span>`
+    : `<a class="thumb" href="${href}" aria-label="${esc(l.project)}">${placeholder(l.emirate || "UAE")}</a>`;
+  const frame = `<div class="frame">${media}</div>`;
   return `<article class="feat">
   ${frame.replace('</div>', '<span class="badge">New launch</span><span class="price">' + esc(l.emirate || "UAE") + '</span></div>')}
   <div class="body">
@@ -225,22 +231,28 @@ function launchCard(l, pool) {
 }
 
 export function cardHtml(i, n, base = "", pool = makePhotoPool(base)) {
-  const own = i.image && pool.claim(i.image);
-  const found = own ? null : pool.pickFrom(i.photos);
+  const owner = i.link || i.id || i.title;
+  const own = i.image && pool.claim(i.image, owner);
+  const found = own ? null : pool.pickFrom(i.photos, owner);
   const stock = own || found ? null : pool.take();
-  const phOnError = `onerror="this.parentNode.classList.add('ph');this.parentNode.dataset.ph='${esc(i.emirates?.[0] || "UAE")}';this.remove();this.parentNode.querySelector('.credit')?.remove()"`;
-  const frame = own
-    ? `<div class="frame"><img src="${esc(safeUrl(i.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" ${phOnError}></div>`
-    : found
-      ? `<div class="frame"><img src="${esc(safeUrl(found.url))}" alt="Illustrative image" loading="lazy" referrerpolicy="no-referrer" ${phOnError}><span class="illus">Illustrative</span><span class="credit">Photo: <a href="${esc(safeUrl(found.page))}" target="_blank" rel="noopener">${esc(found.creator)}</a> · ${esc(found.license)}</span></div>`
-    : stock
-      ? `<div class="frame"><img src="${stock}" alt="Illustrative image" loading="lazy"><span class="illus">Illustrative</span></div>`
-      : placeholder(i.emirates?.[0] || "UAE");
+  const phOnError = `onerror="var f=this.closest('.frame');f.classList.add('ph');f.dataset.ph='${esc(i.emirates?.[0] || "UAE")}';this.remove();f.querySelector('.credit')?.remove()"`;
+  const src = own ? safeUrl(i.image) : found ? safeUrl(found.url) : stock;
+  const alt = own ? "" : `Illustrative image: ${i.title}`;
+  const img = src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" ${found ? "" : ""}${phOnError}>` : "";
+  const thumb = src && i.link ? `<a class="thumb" aria-label="${esc(i.title)}"${ext(i.link)}>${img}</a>` : img;
+  const illus = found || stock ? `<span class="illus">Illustrative</span>` : "";
+  const credit = found ? `<span class="credit">Photo: <a href="${esc(safeUrl(found.page))}" target="_blank" rel="noopener">${esc(found.creator)}</a> · ${esc(found.license)}</span>` : "";
+  const frame = src
+    ? `<div class="frame">${thumb}${illus}${credit}${i.emirates?.[0] ? `<span class="badge green" style="position:absolute;top:12px;left:12px;z-index:2">${esc(i.emirates[0])}</span>` : ""}</div>`
+    : `<div class="frame">${placeholder(i.emirates?.[0] || "UAE")}</div>`;
+  const excerpt = i.summary ? `<p>${esc(i.summary)}</p>` : "";
+  const more = i.link ? `<a class="readmore"${ext(i.link)}>Read full story at ${esc(i.source || "the source")} →</a>` : "";
   return `<article class="card">
-  ${frame.replace('</div>', `${i.emirates?.[0] ? `<span class="badge green" style="position:absolute;top:12px;left:12px">${esc(i.emirates[0])}</span>` : ""}</div>`)}
+  ${frame}
   <div class="body">
     <h3><a${ext(i.link)}>${esc(i.title)}</a></h3>
-    ${i.summary ? `<p>${esc(i.summary.slice(0, 160))}</p>` : ""}
+    ${excerpt}
+    ${more}
     <div class="foot"><span>${esc(i.source || "")}</span><span>${esc(when(i.date))}</span></div>
   </div>
 </article>`;

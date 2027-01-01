@@ -46,6 +46,8 @@ h2.sec{display:block;margin:34px 0 12px;border-bottom:2px solid var(--ink);paddi
 .srcs{list-style:none;margin:0;padding:0}
 .srcs li{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .srcs a{color:var(--accent);font-weight:600}
+.srcs .src-ex{margin:6px 0 2px;font-size:15px;line-height:1.5;color:#333}
+.srcs .src-more{font-size:13px;font-weight:600;color:var(--accent);margin-top:2px;align-self:flex-start}
 .srcs span{font-size:12.5px;color:var(--ink2)}
 aside h4{margin:0 0 10px;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2)}
 .ll{margin:0 0 12px;padding-left:20px}
