@@ -4,7 +4,7 @@
 // Photos come from assets/ (copied into the site by build.mjs). Anything standing in for a
 // real story or launch is marked "Illustrative", so no stock photo passes as the story's own.
 import { SITE, ADS } from "../config.mjs";
-import { esc, safeUrl, fmt, ad, adsLive, footerLinks, siteJsonLd } from "./render.mjs";
+import { esc, safeUrl, fmt, ad, adsLive, footerLinks, siteJsonLd, analyticsHead } from "./render.mjs";
 import { magHeader, HEADER_CSS, slug } from "./mag-header.mjs";
 
 const PHOTO = {
@@ -279,6 +279,7 @@ export function renderMagazine(items, updated, launches = []) {
   return `<!doctype html>
 <html lang="en">
 <head>
+${analyticsHead()}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(SITE.name)}: Dubai & UAE Real Estate News</title>

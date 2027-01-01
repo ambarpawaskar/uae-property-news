@@ -354,6 +354,7 @@ export function renderPage(items, updated, theme = SITE.theme, launches = []) {
   return `<!doctype html>
 <html lang="en">
 <head>
+${analyticsHead()}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(SITE.name)}: Dubai &amp; UAE Real Estate News</title>
@@ -613,3 +614,9 @@ export function siteJsonLd() {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, web] }).replace(/</g, "\\u003c")}</script>`;
 }
 
+// Google Analytics 4. Loads gtag.js for the measurement ID and records the first page view.
+export const GA_ID = "G-FJBZ4QDHQ4";
+export function analyticsHead() {
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>`;
+}

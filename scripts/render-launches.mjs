@@ -1,7 +1,7 @@
 // Pages for the New Launches section: /launches/ and /launches/<project>.html
 import { SITE, ADS, EMIRATES } from "../config.mjs";
 import { themeHead } from "./themes.mjs";
-import { BASE_CSS, LAUNCH_CSS, THEME_BOOT, ad, adsLive, esc, safeUrl, fmt, sectionNav, footerLinks } from "./render.mjs";
+import { BASE_CSS, LAUNCH_CSS, THEME_BOOT, ad, adsLive, esc, safeUrl, fmt, sectionNav, footerLinks , analyticsHead } from "./render.mjs";
 import { magShell } from "./mag-shell.mjs";
 
 
@@ -22,6 +22,7 @@ export function shell({ title, description, canonical, base, theme, body, jsonLd
   return `<!doctype html>
 <html lang="en">
 <head>
+${analyticsHead()}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
