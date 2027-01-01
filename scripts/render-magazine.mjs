@@ -38,6 +38,7 @@ const TAG_RE = {
   rent: /rent|lease|tenan|eviction|landlord/i,
   policy: /law|rule|regulat|visa|golden|registr|DLD|decree/i,
   finance: /mortgage|price|fee|loan|invest|yield|sales?\b/i,
+  dev: /emaar|aldar|damac|nakheel|sobha|meraas|binghatti|ellington|azizi|danube|omniyat|imkan|modon|arada|select group|eagle hills|ancient builders|developer/i,
 };
 // Topic and emirate tags used by the home page filter tabs.
 const tagsFor = (i) => [
@@ -292,6 +293,7 @@ ${magHeader({ active: "news" })}
     <button aria-pressed="false" data-f="rent">Rentals</button>
     <button aria-pressed="false" data-f="policy">Policy</button>
     <button aria-pressed="false" data-f="finance">Finance</button>
+    <button aria-pressed="false" data-f="dev">Developers</button>
     <button aria-pressed="false" data-f="em:dubai">Dubai</button>
     <button aria-pressed="false" data-f="em:abu-dhabi">Abu Dhabi</button>
   </nav>
