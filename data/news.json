@@ -1,6 +1,40 @@
 {
- "updated": "2027-01-01T08:13:44.781Z",
+ "updated": "2027-01-01T12:56:45.283Z",
  "items": [
+  {
+   "id": "c20f115ce2e2",
+   "key": "wcapitaldubairealestaterecordsthirdhighestannualsalesinitshistoryataed",
+   "title": "W Capital: Dubai Real Estate records third-highest annual sales in its history at AED 475bln in 2026",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQT0J4TE1vbWNDZjVmVUIxeXItYjlaZ0J2aVZfT2otRXlQNzhaZUFMNlU2WUExLTRlWmZsa3ZKa1J0bm9YZlQ1czlvV1hBN0NMdmpmWnBpc3h3NW0tNnhXZ19INjNMbWlSSndBUHQ5LU43SnlHMnFyTXd4TnpIZ3JucjhzcXp0ZktLbVJ5VmNHV2JoeVk2V1oyOFVtWmM2c0tUa0dNMWVqVlBrMURSYkNqQngzUVlzS2tQMkwtQkpPTFF6TGxxamN2c1hmeU8yN2ZpSGdVb0xoaGhRUGxMbXpEbmNyR1NxQWVPaGRReGhCa25ENWs?oc=5",
+   "source": "Zawya",
+   "date": "2027-01-01T11:15:00.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2027-01-01T12:56:45.277Z"
+  },
+  {
+   "id": "6b5c3b0405d5",
+   "key": "proptechandartificialintelligencethenextphaseofdigitaltransformationin",
+   "title": "PropTech and Artificial Intelligence: The Next Phase of Digital Transformation in Dubai Real Estate",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxObnU4bDNFOWlCWExMMHdEOVF4djhuWlE2UGMtUk1ocTZpZ0Uza0E4aU4zTXVCSUh5REZFcFNScl9idVNrVEJ1MGJMM2VDSld3Zm9KMHlrTGVWUmozTG9MVmQ4WEgyTnRTa3lBaGpTcDgyRDh6VzB5N1dxRFpUX3VlNjN3WEp4X2hfdkhHeHNMSERYUk01OGh1X1llMTJYLVNmdFBiTTBxVHVQRFFVaDAtckpWYnlkMk5odWd1bENMTkszWE12enl6eXhaQ0tNa3lUZ2w2ZGpPb08?oc=5",
+   "source": "Business News This Week",
+   "date": "2027-01-01T09:31:58.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [],
+   "direct": false,
+   "firstSeen": "2027-01-01T12:56:45.277Z"
+  },
   {
    "id": "d3c6286181f1",
    "key": "abudhabipropertymarketin2026themegaprojectsthatshapedtheyear",
@@ -661,6 +695,25 @@
    ],
    "direct": false,
    "firstSeen": "2026-12-30T06:16:35.648Z"
+  },
+  {
+   "id": "cbda89fce729",
+   "key": "abudhabirentalindexcalculator2027howtocheckyourmaximumrentincrease",
+   "title": "Abu Dhabi Rental Index Calculator 2027: How to check your maximum rent increase",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQYlRmOVBkTHJfSDFXeXI3bTVwQkhEaFNWNHRvOVV3eWgzaHpoODVXLURONTIyTWt6ZEpjYzNnSWg2TUlVRHQ3TmJDMG9CTmY0XzNpZ2trS1hhUEVvVW80aTZoVkJDbnpEVERYMWVfQ0hkQUIxY01ESlFmUUg4LTBkdVNna1Jiam5fekFvUVJ1VWVLQ3B4RnpTTlRWSlJwQ1dvRlE4Q0h4N3Rpd0M1RExwT1pR0gHEAUFVX3lxTE9KQTJkZEJqNTVjckFnaTdZZWx3MTUwbzJIS0NNX2dFdkVzOTRRamN1Z2pObkR2VEFYcmtDNWUxTHlSSWlmczJGcWFid0x1RXhtQXpkNkhOMGFROUs5RWJ1RUZpLWNtZGh2bDd0TnlBbkgtODNEUXZvSWJTQkJCc01FUU43YmRRLXd4SXdPYzFhNGZDLUtmWmgxcDZpVGc0bVVxLVBuQTBpYVpkaW9LT01LbW1naHhIblMtTDlhZ1JrR2JnUk0?oc=5",
+   "source": "Gulf News",
+   "date": "2026-12-30T02:00:00.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Abu Dhabi"
+   ],
+   "categories": [
+    "Rentals",
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2027-01-01T12:56:45.277Z"
   },
   {
    "id": "53a53377b391",
@@ -6108,78 +6161,6 @@
    "emirates": [],
    "categories": [
     "Market"
-   ],
-   "direct": false,
-   "firstSeen": "2026-12-03T18:55:12.372Z"
-  },
-  {
-   "id": "fe9a3e37dfe6",
-   "key": "dubaipropertymarketshiftsfocusfromsalestolongtermvalue",
-   "title": "Dubai property market shifts focus from sales to long-term value",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPX1NGRXpxLUxTZXlwd2NyZ2dRc2hWTDZRdWRsUFg5TjBZTk90c2tJQk9Ga3hWclJsWnJfSXlZTloyWkZ3a2lmSVZDSGxVWWdHLWNYSDJDdkVSd29EX1F2Rk1GWllUdHg5MEJyNXI1aS1LT0V3TkhnYUJtSDlkMzYxSDhUNXJVY3gtRXVxZ0tYWHV5SllRRmdYX2tmdi0tQnc3d2xNVDhFc3JDUy160gGsAUFVX3lxTE9fU0ZFenEtTFNleXB3Y3JnZ1FzaFZMNlF1ZGxQWDlOMFlOT3Rza0lCT0ZreFZyUmxacl9JeVlOWjJaRndraWZJVkNIbFVZZ0ctY1hIMkN2RVJ3b0RfUXZGTUZaWVR0eDkwQnI1cjVpLUtPRXdOSGdhQm1IOWQzNjFIOFQ1clVjeC1FdXFnS1hYdXlKWVFGZ1hfa2Z2LS1Cdzd3bE1UOEVzckNTLXo?oc=5",
-   "source": "Khaleej Times",
-   "date": "2026-12-02T11:53:07.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [
-    "Dubai"
-   ],
-   "categories": [
-    "Market"
-   ],
-   "direct": false,
-   "firstSeen": "2026-12-03T18:55:12.372Z"
-  },
-  {
-   "id": "5c2afb4df572",
-   "key": "howtopayyourdubairentinmonthlyinstalmentsondubairest",
-   "title": "How to pay your Dubai rent in monthly instalments on Dubai REST",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE05OVdsdDFSa1Z3dXBBSmYxWTdBaEJqYnRvMGJyWnhGaUtjb0otYWVaNkJUanY2RUYyV1p4REZuMkVwNXFFSVhHc0pZZFUxdGE5aFU5WW4tRG1tVmVfQkJtb0VEeDFRbTEzMTlweXg1Q0VqMVlWdHl4Wjlob0c3UQ?oc=5",
-   "source": "UrduPoint",
-   "date": "2026-12-02T10:42:45.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [
-    "Dubai"
-   ],
-   "categories": [
-    "Rentals"
-   ],
-   "direct": false,
-   "firstSeen": "2026-12-03T18:55:12.373Z"
-  },
-  {
-   "id": "76d4d50fec3f",
-   "key": "binghattichairmancommendsnigerianfirmatdubaigathering",
-   "title": "Binghatti chairman commends Nigerian firm at Dubai gathering",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPa0JoTnFBS0hLY1hrUU1DRXZxUkFsTUNXdHlXZ0RBMFUzbW9MdjNmbmxwMlJNdGhuYkpJV3dVZmtOcDRrem1TbkgxMHk4NUZKS05TWTlvcmdEaXFFNFJZQzNjb2MxQWdrVnJYM2tnTXhmdmN6Y2Q1TVRCQ3B2ekhlcy1kb1h2Y2ROWTRwZDhVdXJNUlpOMlHSAZsBQVVfeXFMTmsyRXowLXNHcUVWNFk0MndyT25vRWlfbnV4VjJ2cDRLUG0yM0NzWG1PU3F4VGRTOE9YVmZ2dmFmcnREa3V3T1pQdExFOW5VTGhxaVRhQlNNbER3c3BjcFdmVEtGc2JtQmdVOEFrdmxfR2h2cm44YWdkTGE3QWlsZHI3cEFWLU44WmZrZW5Pb3lYRElYWExGZnVSQms?oc=5",
-   "source": "The Nation Newspaper",
-   "date": "2026-12-02T10:33:02.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [
-    "Dubai"
-   ],
-   "categories": [
-    "Developers"
-   ],
-   "direct": false,
-   "firstSeen": "2026-12-03T18:55:12.373Z"
-  },
-  {
-   "id": "a41ab0775c2d",
-   "key": "propertyleaseamendmentswithrentaldisputelawyersindubai",
-   "title": "Property Lease Amendments With Rental Dispute Lawyers In Dubai",
-   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQalFqZEdmTHNPb2RFRUpXVDZRVFhXbHV3LVN1SjF1SXJ0Y1pKVS00czFzUXE5UWFIVmZHai1oZkhueDJKUFZIY0pKVFRSN2twbWpqeFRCTWpPay1HTkdfX0FIOVE1Z2RNWl9ieVh5Q3YyWW15a3M0ZU9INkZwb21LbDRwbG9MTTRyYURDWUlDZW9QM0J4bkQ3TmRlWVRYQmVPczE2bTU4NFB1bER3YlB3SzFoeVBVRWpWS2prQ1o4RTVQb0ZlYjVRbldoOXN3cmgxTDEyWlBzZEswZlpmTTFZUndrdTg?oc=5",
-   "source": "Legal 500",
-   "date": "2026-12-02T08:39:11.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [
-    "Dubai"
-   ],
-   "categories": [
-    "Rentals"
    ],
    "direct": false,
    "firstSeen": "2026-12-03T18:55:12.372Z"
