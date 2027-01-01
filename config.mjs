@@ -5,7 +5,7 @@
 export const SITE = {
   name: "UAE Property Wire",
   tagline: "Every UAE real estate headline, updated hourly",
-  url: "https://ambarpawaskar.github.io/uae-property-news/", // change to https://uaepropertywire.com/ once the domain is connected
+  url: "https://uaepropertywire.com/", // live custom domain (GitHub Pages)
   timezone: "Asia/Dubai",
   keepDays: 30,      // how long stories stay in the archive
   maxItems: 1200,    // hard cap on archive size
@@ -14,7 +14,7 @@ export const SITE = {
   editor: "",        // your name (or the publication's editor), shown on About and Editorial policy
   theme: "editorial", // editorial | skyline | desert | minimal | bulletin  (see scripts/themes.mjs)
   layout: "magazine", // magazine (hero + launches + photo cards) | classic (headline list, uses theme)
-  domain: "",        // e.g. "uaepropertywire.com" → writes CNAME for GitHub Pages. AdSense needs your own domain.
+  domain: "uaepropertywire.com", // writes CNAME for GitHub Pages so the custom domain survives each deploy
 };
 
 // ── Google AdSense ────────────────────────────────────────────
