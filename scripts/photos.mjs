@@ -12,33 +12,38 @@ export async function savePhotoCache(file, cache) {
   await writeFile(file, JSON.stringify(cache, null, 1));
 }
 
-// Generic stock-style searches that match what a story is about. First match wins.
+// Curated searches for real estate, luxury travel and lifestyle. First match wins.
+// Only topics we can show a photo for; anything else falls through to the emirate search.
 const KEYWORD_QUERIES = [
-  [/luxury (car|cars|rental|rentals|yacht|yachts)|rolls-royce|supercar|rent-cars?/i, "luxury car"],
-  [/luxury travel|travel awards?|luxury hotel|hospitality|tourism|tourists?|visitors/i, "luxury travel"],
-  [/mortgage|home loans?|lending|banks? loan/i, "home keys mortgage"],
-  [/rent(s|al|als)?|landlords?|tenants?|lease|ejari/i, "modern apartment interior"],
+  [/luxury (car|cars|rental|rentals)|rolls-royce|supercar|rent-cars?/i, "luxury sports car"],
+  [/yacht|superyacht/i, "luxury yacht"],
+  [/luxury travel|travel awards?|luxury hotel|resort|hospitality|tourism|tourists?/i, "luxury resort travel"],
+  [/mortgage|home loans?/i, "home keys mortgage"],
+  [/rent(s|al|als)?|landlords?|tenants?|lease|ejari/i, "apartment interior"],
   [/villa|villas|townhouses?/i, "luxury villa pool"],
-  [/beach|waterfront|marina|island|palm jumeirah/i, "luxury waterfront"],
-  [/construction|contractors?|contract|groundbreaking|breaks ground|crane/i, "construction site crane"],
-  [/office|offices|commercial space|grade a/i, "modern office tower"],
-  [/mall|retail|shopping/i, "shopping mall interior"],
-  [/law|rules?|regulat|decree|DLD|RERA|government|ministry/i, "government building"],
-  [/AI\b|artificial intelligence|cloud|technology|smart city|digital/i, "smart city technology"],
-  [/investor|investment|yield|price|prices|sales?|market/i, "city skyline aerial"],
-  [/launch|unveil|residences?|tower|towers|skyscraper/i, "modern residential tower"],
+  [/marina|waterfront|beachfront|palm jumeirah/i, "dubai marina"],
+  [/construction|contractors?|groundbreaking|breaks ground|crane/i, "construction crane"],
+  [/office (space|tower|towers)|commercial space|grade a/i, "office tower"],
+  [/investor|investment|yield|property prices?|sales? of/i, "real estate investment"],
+  [/launch|unveil|residences?|towers?|skyscraper/i, "modern residential tower"],
 ];
 
-// Search words for a story, most specific first: a keyword from its headline, then its emirate.
+// Search words for a story: a curated keyword from its headline first, then its emirate.
 export function queriesFor(i) {
   const text = `${i.title || ""} ${i.summary || ""}`;
   const kw = KEYWORD_QUERIES.find(([re]) => re.test(text));
-  const place = i.emirates?.[0] || "UAE";
+  const place = i.emirates?.[0];
   const cats = i.categories || [];
   const topic = cats.includes("Rentals") ? "apartment buildings"
     : cats.includes("Launches") ? "new residential tower" : "skyline";
-  return [...(kw ? [kw[1]] : []), `${place} ${topic}`];
+  return [...(kw ? [kw[1]] : []), ...(place ? [`${place} ${topic}`] : [])];
 }
+
+// Some photographer fields hold several names or links; keep one readable name.
+const cleanCreator = (c) => {
+  const first = String(c || "").split(/\s+OR\s+|,\s*http/i)[0].replace(/https?:\/\/\S+/g, "").trim();
+  return first && first.length < 60 ? first : "Openverse contributor";
+};
 
 const licenceLabel = (lic, ver) => {
   const l = (lic || "").toLowerCase();
@@ -56,11 +61,17 @@ async function search(q) {
   const json = await res.json();
   return (json.results || [])
     .filter((r) => r.url && r.foreign_landing_url && (r.width || 0) >= 800 && (r.height || 0) >= 500)
+    // Keep only photos whose title or tags mention a word from the search.
+    .filter((r) => {
+      const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+      const hay = `${r.title || ""} ${(r.tags || []).map((t) => t.name).join(" ")}`.toLowerCase();
+      return words.some((w) => hay.includes(w));
+    })
     .slice(0, 5)
     .map((r) => ({
       url: r.url,
       page: r.foreign_landing_url,
-      creator: r.creator || "Unknown photographer",
+      creator: cleanCreator(r.creator),
       license: licenceLabel(r.license, r.license_version),
     }));
 }

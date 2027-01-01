@@ -1,4 +1,36 @@
 {
+ "Abu Dhabi skyline": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Abu_Dhabi_Skyline_from_Marina.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=29676111",
+   "creator": "FritzDaCat",
+   "license": "CC BY-SA 3.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/2772/4319358455_8c378924c1_b.jpg",
+   "page": "https://www.flickr.com/photos/19762676@N00/4319358455",
+   "creator": "austinevan",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Abu_Dhabi_Skyline_fron_Corniche_Rd.JPG",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=25372973",
+   "creator": "FritzDaCat",
+   "license": "CC BY-SA 3.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/5605/15363635668_94a12b1df6_b.jpg",
+   "page": "https://www.flickr.com/photos/28592964@N04/15363635668",
+   "creator": "VictorPopescu",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/370/32462596922_efaa3db90d_b.jpg",
+   "page": "https://www.flickr.com/photos/7576951@N05/32462596922",
+   "creator": "Zech Photography",
+   "license": "CC BY 2.0"
+  }
+ ],
  "Dubai skyline": [
   {
    "url": "https://live.staticflickr.com/7373/9343061840_b3d55e18b1_b.jpg",
@@ -31,12 +63,91 @@
    "license": "CC BY-SA 3.0"
   }
  ],
+ "real estate investment": [],
+ "Dubai new residential tower": [
+  {
+   "url": "https://live.staticflickr.com/1669/25176511239_0102af297a_b.jpg",
+   "page": "https://www.flickr.com/photos/43519045@N07/25176511239",
+   "creator": "lensnmatter",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Eureka_Tower_From_Southbank%2C_Melbourne_Australia_%284527851986%29.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=139651589",
+   "creator": "Rexness",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Dubai_marina..._%2825176511239%29.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=99526332",
+   "creator": "lensnmatter",
+   "license": "CC BY 2.0"
+  }
+ ],
+ "luxury villa pool": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Koh_Samui_Luxury_Villa_Pool.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=48414471",
+   "creator": "ChrisWDD",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/2173/5692177385_42eed220c2_b.jpg",
+   "page": "https://www.flickr.com/photos/42353480@N02/5692177385",
+   "creator": "SportSuburban",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/5102/5689790079_2ab637553a_b.jpg",
+   "page": "https://www.flickr.com/photos/62485988@N05/5689790079",
+   "creator": "Unique Hotels Group",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/4136/4789359688_c5c16263bb_b.jpg",
+   "page": "https://www.flickr.com/photos/49503128117@N01/4789359688",
+   "creator": "Jesse Wagstaff",
+   "license": "CC BY 2.0"
+  }
+ ],
  "Ajman skyline": [
   {
    "url": "https://live.staticflickr.com/2836/10284033904_88de746741_b.jpg",
    "page": "https://www.flickr.com/photos/23803811@N07/10284033904",
    "creator": "shazzandrob",
    "license": "CC BY 2.0"
+  }
+ ],
+ "apartment interior": [
+  {
+   "url": "https://live.staticflickr.com/29/100975382_8013371ce2_b.jpg",
+   "page": "https://www.flickr.com/photos/51035624697@N01/100975382",
+   "creator": "philsown",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/2014_Dunbar_Apartments_interior_courtyard_looking_west.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=32078033",
+   "creator": "Beyond My Ken",
+   "license": "CC BY-SA 4.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/4016/4522838647_5c01baf805_b.jpg",
+   "page": "https://www.flickr.com/photos/36881690@N07/4522838647",
+   "creator": "frame.fusion",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/5136/5524840452_cff20149cc_b.jpg",
+   "page": "https://www.flickr.com/photos/24215253@N05/5524840452",
+   "creator": "Darren Wilkinson",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Riverside_Plaza_2014-08-26_-_apartment_interior_1.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=56471777",
+   "creator": "August Schwerdfeger",
+   "license": "CC BY 4.0"
   }
  ],
  "Dubai apartment buildings": [
@@ -62,6 +173,38 @@
    "url": "https://live.staticflickr.com/110/278014069_6959c69604_b.jpg",
    "page": "https://www.flickr.com/photos/70594506@N00/278014069",
    "creator": "octal",
+   "license": "CC BY 2.0"
+  }
+ ],
+ "dubai marina": [
+  {
+   "url": "https://live.staticflickr.com/3801/8973482776_706e6b60a3_b.jpg",
+   "page": "https://www.flickr.com/photos/63503049@N03/8973482776",
+   "creator": "travelourplanet.com",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/5835/22820132733_093e2feb98_b.jpg",
+   "page": "https://www.flickr.com/photos/21416599@N08/22820132733",
+   "creator": "MNmagic",
+   "license": "Public domain"
+  },
+  {
+   "url": "https://live.staticflickr.com/4604/38531079010_3c7463db7c_b.jpg",
+   "page": "https://www.flickr.com/photos/79196871@N08/38531079010",
+   "creator": "Christopher Combe Photography",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/65535/49501876917_1f520b0a6f_b.jpg",
+   "page": "https://www.flickr.com/photos/131261968@N05/49501876917",
+   "creator": "serbosca",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/5670/23067228624_ef1fe9f36f_b.jpg",
+   "page": "https://www.flickr.com/photos/109783096@N06/23067228624",
+   "creator": "Minas Stratigos",
    "license": "CC BY 2.0"
   }
  ],
@@ -97,87 +240,99 @@
    "license": "CC BY 2.0"
   }
  ],
- "UAE skyline": [
+ "luxury sports car": [
   {
-   "url": "https://live.staticflickr.com/42/114204239_d5a2220ed2_b.jpg",
-   "page": "https://www.flickr.com/photos/70594506@N00/114204239",
-   "creator": "octal",
-   "license": "CC BY 2.0"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Silver_Ferrari_Luxury_Sports_Car.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=61759397",
+   "creator": "Werner Bayer OR http://www.wbayer.com OR http://www.facebook.com/wbayercom",
+   "license": "CC0"
   },
   {
-   "url": "https://live.staticflickr.com/1594/25568766422_ab54c199cc_b.jpg",
-   "page": "https://www.flickr.com/photos/10345599@N03/25568766422",
-   "creator": "Francisco Anzola",
-   "license": "CC BY 2.0"
+   "url": "https://live.staticflickr.com/8732/16643031603_1144ff99dc_b.jpg",
+   "page": "https://www.flickr.com/photos/88123769@N02/16643031603",
+   "creator": "Bernard Spragg",
+   "license": "CC0"
   },
   {
-   "url": "https://live.staticflickr.com/7373/9343061840_b3d55e18b1_b.jpg",
-   "page": "https://www.flickr.com/photos/30278273@N05/9343061840",
-   "creator": "ADTeasdale",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/7149/6460731673_5645d0c1cf_b.jpg",
-   "page": "https://www.flickr.com/photos/9423727@N02/6460731673",
-   "creator": "Isabelle + Stéphane Gallay",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/703/23751708465_125e7b6613_b.jpg",
-   "page": "https://www.flickr.com/photos/53662163@N06/23751708465",
-   "creator": "Georgie Pauwels",
-   "license": "CC BY 2.0"
-  }
- ],
- "Dubai new residential tower": [
-  {
-   "url": "https://live.staticflickr.com/1669/25176511239_0102af297a_b.jpg",
-   "page": "https://www.flickr.com/photos/43519045@N07/25176511239",
-   "creator": "lensnmatter",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Eureka_Tower_From_Southbank%2C_Melbourne_Australia_%284527851986%29.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=139651589",
-   "creator": "Rexness",
+   "url": "https://live.staticflickr.com/3904/15246507761_df6de32978_b.jpg",
+   "page": "https://www.flickr.com/photos/67430875@N03/15246507761",
+   "creator": "hernanpba",
    "license": "CC BY-SA 2.0"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/The_Dubai_marina..._%2825176511239%29.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=99526332",
-   "creator": "lensnmatter",
-   "license": "CC BY 2.0"
-  }
- ],
- "Abu Dhabi skyline": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Abu_Dhabi_Skyline_from_Marina.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=29676111",
-   "creator": "FritzDaCat",
-   "license": "CC BY-SA 3.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/2772/4319358455_8c378924c1_b.jpg",
-   "page": "https://www.flickr.com/photos/19762676@N00/4319358455",
-   "creator": "austinevan",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Abu_Dhabi_Skyline_fron_Corniche_Rd.JPG",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=25372973",
-   "creator": "FritzDaCat",
-   "license": "CC BY-SA 3.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/5605/15363635668_94a12b1df6_b.jpg",
-   "page": "https://www.flickr.com/photos/28592964@N04/15363635668",
-   "creator": "VictorPopescu",
+   "url": "https://live.staticflickr.com/1407/1305902626_6d27b1b680_b.jpg",
+   "page": "https://www.flickr.com/photos/72105154@N00/1305902626",
+   "creator": "gbaku",
    "license": "CC BY-SA 2.0"
   },
   {
-   "url": "https://live.staticflickr.com/370/32462596922_efaa3db90d_b.jpg",
-   "page": "https://www.flickr.com/photos/7576951@N05/32462596922",
-   "creator": "Zech Photography",
+   "url": "https://live.staticflickr.com/6005/5972525175_3645066de2_b.jpg",
+   "page": "https://www.flickr.com/photos/34128007@N04/5972525175",
+   "creator": "Prayitno / Thank you for (12 millions +) view",
+   "license": "CC BY 2.0"
+  }
+ ],
+ "luxury resort travel": [
+  {
+   "url": "https://live.staticflickr.com/2173/5692177385_42eed220c2_b.jpg",
+   "page": "https://www.flickr.com/photos/42353480@N02/5692177385",
+   "creator": "SportSuburban",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/2897/14207914492_026091bc38_b.jpg",
+   "page": "https://www.flickr.com/photos/120492745@N07/14207914492",
+   "creator": "snowfish2014",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/4027/4242086276_1835072f0d_b.jpg",
+   "page": "https://www.flickr.com/photos/86665756@N00/4242086276",
+   "creator": "Studio Sarah Lou",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/4151/5045591748_3f6a5bfaa8_b.jpg",
+   "page": "https://www.flickr.com/photos/86665756@N00/5045591748",
+   "creator": "Studio Sarah Lou",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/3307/3220575481_3a1d73876f_b.jpg",
+   "page": "https://www.flickr.com/photos/98185064@N00/3220575481",
+   "creator": "bryce_edwards",
+   "license": "CC BY 2.0"
+  }
+ ],
+ "modern residential tower": [
+  {
+   "url": "https://pd.w.org/2024/07/47166830c244ee230.24983682-2048x1365.jpg",
+   "page": "https://wordpress.org/photos/photo/47166830c2/",
+   "creator": "chris_c",
+   "license": "CC0"
+  },
+  {
+   "url": "https://live.staticflickr.com/4069/4674793954_928567d2a2_b.jpg",
+   "page": "https://www.flickr.com/photos/99771506@N00/4674793954",
+   "creator": "paul bica",
+   "license": "CC BY 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/3935/15456643572_0cd0672b49_b.jpg",
+   "page": "https://www.flickr.com/photos/36692623@N06/15456643572",
+   "creator": "Images George Rex",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/5599/15281588850_fc950cdbb6_b.jpg",
+   "page": "https://www.flickr.com/photos/36692623@N06/15281588850",
+   "creator": "Images George Rex",
+   "license": "CC BY-SA 2.0"
+  },
+  {
+   "url": "https://live.staticflickr.com/4059/4399677164_164dd639a3_b.jpg",
+   "page": "https://www.flickr.com/photos/92024986@N00/4399677164",
+   "creator": "Brokentaco",
    "license": "CC BY 2.0"
   }
  ],
@@ -221,300 +376,36 @@
    "license": "CC BY-SA 4.0"
   }
  ],
- "city skyline aerial": [
+ "construction crane": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Pic_geo_photos_-_ph%3Dmm%3Dpasay%3Dbay_city_skyline_-_aerial_shot_from_cityland_vito_cruz_-philippines--2015-0624--ls-.JPG",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=54468173",
-   "creator": "Patrick Roque",
-   "license": "CC BY-SA 3.0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ipswich-QLD-Australia-City-Skyline-Aerial-Shot-CBD-and-surrounds.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=50211928",
-   "creator": "Kpravin2",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Quebec_City_skyline_aerial_view.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=159148689",
-   "creator": "Quintin Soloviev",
-   "license": "CC BY 4.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/65535/49563590036_eb439300b0_b.jpg",
-   "page": "https://www.flickr.com/photos/30552029@N00/49563590036",
-   "creator": "formulanone",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Austin_City_Skyline_Aerial_%2849563590036%29.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=103505535",
-   "creator": "formulanone",
-   "license": "CC BY-SA 2.0"
-  }
- ],
- "smart city technology": [
-  {
-   "url": "https://live.staticflickr.com/7353/27542334275_7bb42a0f05_b.jpg",
-   "page": "https://www.flickr.com/photos/36521980095@N01/27542334275",
-   "creator": "danxoneil",
+   "url": "https://live.staticflickr.com/2287/2343917330_3b1df65cf6_b.jpg",
+   "page": "https://www.flickr.com/photos/72139255@N00/2343917330",
+   "creator": "veggiefrog",
    "license": "CC BY 2.0"
   },
   {
-   "url": "https://live.staticflickr.com/7519/27469964191_f6ee2cd917_b.jpg",
-   "page": "https://www.flickr.com/photos/36521980095@N01/27469964191",
-   "creator": "danxoneil",
-   "license": "CC BY 2.0"
-  }
- ],
- "luxury villa pool": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Koh_Samui_Luxury_Villa_Pool.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=48414471",
-   "creator": "ChrisWDD",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/2173/5692177385_42eed220c2_b.jpg",
-   "page": "https://www.flickr.com/photos/42353480@N02/5692177385",
-   "creator": "SportSuburban",
+   "url": "https://live.staticflickr.com/3179/2692491283_bb6a57a1a0_b.jpg",
+   "page": "https://www.flickr.com/photos/24256351@N04/2692491283",
+   "creator": "Seattle Municipal Archives",
    "license": "CC BY 2.0"
   },
   {
-   "url": "https://live.staticflickr.com/5102/5689790079_2ab637553a_b.jpg",
-   "page": "https://www.flickr.com/photos/62485988@N05/5689790079",
-   "creator": "Unique Hotels Group",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/4136/4789359688_c5c16263bb_b.jpg",
-   "page": "https://www.flickr.com/photos/49503128117@N01/4789359688",
-   "creator": "Jesse Wagstaff",
-   "license": "CC BY 2.0"
-  }
- ],
- "modern apartment interior": [
-  {
-   "url": "https://live.staticflickr.com/65535/54429440788_6a2d5fd0fb_b.jpg",
-   "page": "https://www.flickr.com/photos/37779177@N03/54429440788",
-   "creator": "jjes84",
+   "url": "https://live.staticflickr.com/3543/3381797989_240d3d9e11_b.jpg",
+   "page": "https://www.flickr.com/photos/16167252@N00/3381797989",
+   "creator": "andrechinn",
    "license": "CC BY 2.0"
   },
   {
-   "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmwxOTY5Njg3NTM1NS1pbWFnZS1reWJlbWxtOC5qcGc.jpg",
-   "page": "https://www.rawpixel.com/image/6043332/photo-image-public-domain-table-living-room",
-   "creator": "Unknown photographer",
-   "license": "CC0"
-  },
-  {
-   "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmwxOTY3MDY2MjI3Ni1pbWFnZS1reWJlbXM2Yy5qcGc.jpg",
-   "page": "https://www.rawpixel.com/image/6043337/photo-image-public-domain-table-living-room",
-   "creator": "Unknown photographer",
-   "license": "CC0"
-  },
-  {
-   "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2ZsMTk2OTY4ODIwODUtaW1hZ2Uta3liZW5maWguanBn.jpg",
-   "page": "https://www.rawpixel.com/image/6043322/photo-image-public-domain-table-living-room",
-   "creator": "Unknown photographer",
-   "license": "CC0"
-  },
-  {
-   "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2ZsMTk2ODk3Mjc5MjItaW1hZ2Uta3liZW5oaDQuanBn.jpg",
-   "page": "https://www.rawpixel.com/image/6043312/photo-image-public-domain-table-living-room",
-   "creator": "Unknown photographer",
-   "license": "CC0"
-  }
- ],
- "luxury car": [
-  {
-   "url": "https://live.staticflickr.com/7436/13652382414_9938fe972a_b.jpg",
-   "page": "https://www.flickr.com/photos/7940758@N07/13652382414",
-   "creator": "MIKI Yoshihito. (#mikiyoshihito)",
+   "url": "https://live.staticflickr.com/2799/4454178602_6a729e4141_b.jpg",
+   "page": "https://www.flickr.com/photos/28009451@N03/4454178602",
+   "creator": "dmjarvey",
    "license": "CC BY 2.0"
   },
   {
-   "url": "https://live.staticflickr.com/770/22222275813_547740b05e_b.jpg",
-   "page": "https://www.flickr.com/photos/93277085@N08/22222275813",
-   "creator": "ai3310X",
+   "url": "https://live.staticflickr.com/3812/13661246133_fb2993c503_b.jpg",
+   "page": "https://www.flickr.com/photos/21442511@N08/13661246133",
+   "creator": "jdnx",
    "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/3869/14729159519_61ae7296ed_b.jpg",
-   "page": "https://www.flickr.com/photos/7940758@N07/14729159519",
-   "creator": "MIKI Yoshihito. (#mikiyoshihito)",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/2371/2437424076_567ff41369_b.jpg",
-   "page": "https://www.flickr.com/photos/8202304@N03/2437424076",
-   "creator": "joju-ro",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/3871/14729213698_5bf23b5340_b.jpg",
-   "page": "https://www.flickr.com/photos/7940758@N07/14729213698",
-   "creator": "MIKI Yoshihito. (#mikiyoshihito)",
-   "license": "CC BY 2.0"
-  }
- ],
- "luxury waterfront": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Luxury_waterfront_townhomes_in_Maryland_.jpeg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=106760763",
-   "creator": "Geraldshields11",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Luxury_waterfront_residential_estates_along_a_Florida_coastal_bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "page": "https://commons.wikimedia.org/wiki/Special:Redirect/page/202507957",
-   "creator": "Oleg Yunakov",
-   "license": "CC BY-SA 4.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/7383/10375117036_31013299a7_b.jpg",
-   "page": "https://www.flickr.com/photos/37390607@N02/10375117036",
-   "creator": "Bev Goodwin",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/3369/4625061216_bb8437bffd_b.jpg",
-   "page": "https://www.flickr.com/photos/7679455@N03/4625061216",
-   "creator": "kevinpoh",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/8422/7818524824_7303c8841f_b.jpg",
-   "page": "https://www.flickr.com/photos/22711505@N05/7818524824",
-   "creator": "Ron Cogswell",
-   "license": "CC BY 2.0"
-  }
- ],
- "government building": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Tokyo_Metropolitan_Government_Building_Morning2_cropped.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=10587951",
-   "creator": "Tokyo_Metropolitan_Government_Building_Morning2.jpg: Wiiii derivative work: 0607crp (talk)",
-   "license": "CC BY-SA 3.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/8459/8014301850_ac68b72452_b.jpg",
-   "page": "https://www.flickr.com/photos/46151146@N04/8014301850",
-   "creator": "Takashi(aes256)",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/3192/2511758704_636e3aec91_b.jpg",
-   "page": "https://www.flickr.com/photos/16877319@N07/2511758704",
-   "creator": "Guwashi999",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/8153/7298461444_b28c617830_b.jpg",
-   "page": "https://www.flickr.com/photos/46151146@N04/7298461444",
-   "creator": "Takashi(aes256)",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/318/19627988026_92f88408ba_b.jpg",
-   "page": "https://www.flickr.com/photos/22490717@N02/19627988026",
-   "creator": "archer10 (Dennis)",
-   "license": "CC BY-SA 2.0"
-  }
- ],
- "luxury travel": [
-  {
-   "url": "https://live.staticflickr.com/4031/4627112787_e4643b9c44_b.jpg",
-   "page": "https://www.flickr.com/photos/28179929@N08/4627112787",
-   "creator": "sludgegulper",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/4170/34337955590_e11457d874_b.jpg",
-   "page": "https://www.flickr.com/photos/95512093@N05/34337955590",
-   "creator": "Aircaft @ Gloucestershire Airport By James",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/7310/9377829995_44f0e3f995_b.jpg",
-   "page": "https://www.flickr.com/photos/28179929@N08/9377829995",
-   "creator": "sludgegulper",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/4588/38519495304_3d77584e19_b.jpg",
-   "page": "https://www.flickr.com/photos/116071498@N08/38519495304",
-   "creator": "Alan Farrow",
-   "license": "Public domain"
-  },
-  {
-   "url": "https://live.staticflickr.com/5633/21744860354_605c44a35d_b.jpg",
-   "page": "https://www.flickr.com/photos/124476447@N02/21744860354",
-   "creator": "UpSticksNGo",
-   "license": "CC BY 2.0"
-  }
- ],
- "modern office tower": [
-  {
-   "url": "https://live.staticflickr.com/1853/43334030105_951e790e3d_b.jpg",
-   "page": "https://www.flickr.com/photos/21545100@N00/43334030105",
-   "creator": "chrisinphilly5448",
-   "license": "CC BY-SA 2.0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Modern_office_towers_with_retail_promenade_in_Hyderabad%2C_Telangana%2C_India.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=183128111",
-   "creator": "Mohammad Anees Qamar",
-   "license": "CC0"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Modern_office_towers_with_retail_promenade_in_Hyderabad%2C.jpg",
-   "page": "https://commons.wikimedia.org/w/index.php?curid=183128555",
-   "creator": "Mohammad Anees Qamar",
-   "license": "CC0"
-  },
-  {
-   "url": "https://live.staticflickr.com/4069/4674793954_928567d2a2_b.jpg",
-   "page": "https://www.flickr.com/photos/99771506@N00/4674793954",
-   "creator": "paul bica",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://live.staticflickr.com/3909/14967037848_852cf5bc61_b.jpg",
-   "page": "https://www.flickr.com/photos/25410218@N05/14967037848",
-   "creator": "i-saint",
-   "license": "CC BY 2.0"
-  }
- ],
- "construction site crane": [
-  {
-   "url": "https://live.staticflickr.com/5085/5249204789_bdcff35acd_b.jpg",
-   "page": "https://www.flickr.com/photos/44217191@N05/5249204789",
-   "creator": "bobaliciouslondon",
-   "license": "CC BY 2.0"
-  },
-  {
-   "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxNjg3OS1pbWFnZS1rd3lzZDFzMy5qcGc.jpg",
-   "page": "https://www.rawpixel.com/image/5969704/construction-site-crane",
-   "creator": "Unknown photographer",
-   "license": "CC0"
-  },
-  {
-   "url": "https://pd.w.org/2022/03/2796228e39dde0ff6.79896736-2048x1536.jpg",
-   "page": "https://wordpress.org/photos/photo/2796228e39/",
-   "creator": "Michael Burridge",
-   "license": "CC0"
-  },
-  {
-   "url": "https://live.staticflickr.com/5549/10572479975_a5a667e237_b.jpg",
-   "page": "https://www.flickr.com/photos/104736837@N03/10572479975",
-   "creator": "Amsterdam free photos & pictures of the Dutch city",
-   "license": "CC0"
-  },
-  {
-   "url": "https://live.staticflickr.com/3744/11354227935_d882820a62_b.jpg",
-   "page": "https://www.flickr.com/photos/104736837@N03/11354227935",
-   "creator": "Amsterdam free photos & pictures of the Dutch city",
-   "license": "CC0"
   }
  ]
 }
