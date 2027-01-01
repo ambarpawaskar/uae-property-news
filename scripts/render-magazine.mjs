@@ -4,7 +4,7 @@
 // Photos come from assets/ (copied into the site by build.mjs). Anything standing in for a
 // real story or launch is marked "Illustrative", so no stock photo passes as the story's own.
 import { SITE, ADS } from "../config.mjs";
-import { esc, safeUrl, fmt, ad, adsLive, footerLinks, siteJsonLd, analyticsHead } from "./render.mjs";
+import { esc, safeUrl, fmt, ad, adsLive, footerLinks, siteJsonLd, analyticsHead, analyticsBody } from "./render.mjs";
 import { magHeader, HEADER_CSS, slug } from "./mag-header.mjs";
 
 const PHOTO = {
@@ -305,6 +305,7 @@ ${adsHead}
 <style>${CSS}${HEADER_CSS}</style>
 </head>
 <body>
+${analyticsBody()}
 ${magHeader({ active: "news" })}
 
 <main class="wrap">

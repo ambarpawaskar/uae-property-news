@@ -374,6 +374,7 @@ ${th.extra}
 </style>
 </head>
 <body>
+${analyticsBody()}
 <div id="prog" aria-hidden="true"></div>
 <header class="mast"><div class="wrap">
   <div class="dateline"><span>${fmt(updated, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span><span class="live"><span id="since"></span>Updated <time id="upd" datetime="${updated}">${timeOf(updated)} GST</time></span></div>
@@ -614,9 +615,12 @@ export function siteJsonLd() {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, web] }).replace(/</g, "\\u003c")}</script>`;
 }
 
-// Google Analytics 4. Loads gtag.js for the measurement ID and records the first page view.
-export const GA_ID = "G-FJBZ4QDHQ4";
+// Google Tag Manager. The container (GA4 and other tags) is managed in the GTM dashboard.
+export const GTM_ID = "GTM-NL7QTVXD";
 export function analyticsHead() {
-  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>`;
+  return `<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>`;
+}
+export function analyticsBody() {
+  return `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 }

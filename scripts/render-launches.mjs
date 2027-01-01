@@ -1,7 +1,7 @@
 // Pages for the New Launches section: /launches/ and /launches/<project>.html
 import { SITE, ADS, EMIRATES } from "../config.mjs";
 import { themeHead } from "./themes.mjs";
-import { BASE_CSS, LAUNCH_CSS, THEME_BOOT, ad, adsLive, esc, safeUrl, fmt, sectionNav, footerLinks , analyticsHead } from "./render.mjs";
+import { BASE_CSS, LAUNCH_CSS, THEME_BOOT, ad, adsLive, esc, safeUrl, fmt, sectionNav, footerLinks , analyticsHead, analyticsBody } from "./render.mjs";
 import { magShell } from "./mag-shell.mjs";
 
 
@@ -46,6 +46,7 @@ ${th.extra}
 </style>
 </head>
 <body>
+${analyticsBody()}
 <header class="mast mast-sm"><div class="wrap">
   <a class="brand" href="${base}./">${esc(SITE.name).replace(/(\S+)$/, "<span>$1</span>")}</a>
   ${sectionNav(active, base)}
