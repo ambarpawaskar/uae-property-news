@@ -213,6 +213,13 @@ function indexPage(guides, updated) {
 // Returns [{ path, html }] for every guide and for the /guides/ index.
 export async function renderGuides(updated) {
   const guides = await loadGuides();
+  // Each guide should have its own hero image. Warn on repeats so they are fixed in the guide's front matter.
+  const seen = new Map();
+  for (const g of guides) {
+    const img = g.meta.image || "photo-01.jpg";
+    if (seen.has(img)) console.warn(`⚠ Guides share the image ${img}: ${seen.get(img)} and ${g.slug}. Set a different image in front matter.`);
+    else seen.set(img, g.slug);
+  }
   const pages = guides.map((g) => ({
     path: `guides/${g.slug}.html`,
     html: guidePage(g, guides.filter((o) => o.slug !== g.slug).slice(0, 5), updated),

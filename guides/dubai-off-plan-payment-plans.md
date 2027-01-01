@@ -2,7 +2,7 @@
 title: How Dubai Off-Plan Payment Plans Actually Work: A Complete Buyer's Guide
 description: How off-plan payment plans, escrow accounts, Oqood registration and delivery risks work in Dubai, and what to check before signing an SPA.
 category: Buying Guides
-image: photo-01.jpg
+image: photo-05.jpg
 last_reviewed: 1 January 2027
 ---
 
