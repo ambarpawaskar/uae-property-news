@@ -118,6 +118,9 @@ img{display:block;max-width:100%}
 @media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
 .ad-reserved{display:flex;align-items:center;justify-content:center;min-height:250px;border:1px dashed var(--rule);border-radius:14px;background:#faf7f0;color:var(--ink2);font-size:12px}
 .ad-feed{grid-column:1/-1;min-height:140px}
+.m-only{display:none}
+.cards .m-only{grid-column:1/-1}
+@media (max-width:940px){.m-only{display:block}}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 18px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;border:1px solid var(--rule);background:#fff;color:var(--ink);font:500 13.5px Inter,sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer}
@@ -209,7 +212,14 @@ export function renderMagazine(items, updated, launches = []) {
     cardHtml(i, n, "", pool)
       .replace('<article class="card"', `<article class="card${n < 2 ? " cover" : ""}" data-tags="${tagsFor(i)}"`));
   // An in-feed ad slot sits after the sixth story.
-  const feedOut = [...feedCards.slice(0, 6), ad("inFeed", "ad-feed", "In-feed · between stories"), ...feedCards.slice(6)].join("");
+  // Phones have no sidebar, so its emirate list appears in the feed after the sixth story (hidden on desktop).
+  const emirateBox = `<div class="box m-only"><h4>Stories by emirate · last 200</h4>${emirateRows || "<div>No data yet</div>"}</div>`;
+  const inFeedAd = ad("inFeed", "ad-feed", "In-feed · between stories");
+  const feedOut = [
+    ...feedCards.slice(0, 6), inFeedAd, emirateBox,
+    ...feedCards.slice(6, 15), inFeedAd,
+    ...feedCards.slice(15),
+  ].join("");
 
   return `<!doctype html>
 <html lang="en">
