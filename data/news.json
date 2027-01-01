@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T05:58:58.218Z",
+ "updated": "2027-01-01T06:58:59.319Z",
  "items": [
   {
    "id": "d3c6286181f1",
@@ -607,6 +607,24 @@
    "categories": [],
    "direct": false,
    "firstSeen": "2026-12-30T14:26:54.650Z"
+  },
+  {
+   "id": "c9dc75d24df2",
+   "key": "dubaipropertypricesin2027the10millionmarketandpalmjumeirahrates",
+   "title": "Dubai Property Prices in 2027: The $10 Million Market and Palm Jumeirah Rates",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWDhITFlaZHdET3VZQnhHWDBBeW0xTGo4MW1FVWE1cEdGa1AwM3FES05qWWdwdkxuVVhLWDNPUnpLVkJRUlRXWEEyVGlfWWNiX0ZaSzdrX3oxQkR3NGJPWUM3QzhBa3pzVTVlNVdzbjlkQkdWamNvNkpXR1VyMlBPcEVudUI2a0xQbFVpSjhUM09SUDF2Q2VrVEU5aUVNOHpvQW9KY0pYZnRYWFk?oc=5",
+   "source": "stupidDOPE",
+   "date": "2026-12-30T03:40:59.000Z",
+   "summary": "",
+   "image": "",
+   "emirates": [
+    "Dubai"
+   ],
+   "categories": [
+    "Market"
+   ],
+   "direct": false,
+   "firstSeen": "2027-01-01T06:58:59.312Z"
   },
   {
    "id": "bf1527555a42",
@@ -6180,22 +6198,6 @@
    ],
    "categories": [
     "Finance"
-   ],
-   "direct": false,
-   "firstSeen": "2026-12-03T18:55:12.373Z"
-  },
-  {
-   "id": "6f9f563ed8e5",
-   "key": "aldarcompletescustomcoldstorefacilityforemiratessnackfoods",
-   "title": "Aldar Completes Custom Cold Store Facility for Emirates Snack Foods",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbC1PVmdxcWNUelRWemZqSWpCdTVUY3NJTXMydXBtUTVLcUozeU1IdHFPeG11SkR6aUY3UHMyYmgwOU1lZnZFRmVtRy1vaU93d1dDNVNKMTBBc0YyMWRRY19YbTdjUUFVdHpjbTU4T2Vtb3pibDV0QVdEdkNuMG5UUnp4amY5NmhYS2dTRjk4aFBkdFFickVZand5LUJNSXM?oc=5",
-   "source": "UPPERNEWS",
-   "date": "2026-12-02T06:55:34.000Z",
-   "summary": "",
-   "image": "",
-   "emirates": [],
-   "categories": [
-    "Developers"
    ],
    "direct": false,
    "firstSeen": "2026-12-03T18:55:12.373Z"
