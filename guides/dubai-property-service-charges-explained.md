@@ -2,7 +2,7 @@
 title: Dubai Property Service Charges Explained: What Every Buyer and Owner Should Know
 description: How Dubai service charges are set and approved, what they cover, how to check RERA-approved rates, and how they affect rental returns.
 category: Buying Guides
-image: photo-01.jpg
+image: photo-04.jpg
 last_reviewed: 1 January 2027
 ---
 
