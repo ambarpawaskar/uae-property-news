@@ -138,6 +138,9 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){.tk-track{animation:none}}
 .ad-reserved{display:flex;align-items:center;justify-content:center;min-height:250px;border:1px dashed var(--rule);border-radius:14px;background:#faf7f0;color:var(--ink2);font-size:12px}
 .ad-feed{grid-column:1/-1;min-height:140px}
+.feedcol{min-width:0}
+.side{position:sticky;top:16px;align-self:start}
+.ad-tall.ad-reserved{min-height:600px}
 .m-only{display:none}
 .cards .m-only{grid-column:1/-1}
 @media (max-width:940px){.m-only{display:block}}
@@ -298,8 +301,10 @@ ${magHeader({ active: "news" })}
     <button aria-pressed="false" data-f="em:abu-dhabi">Abu Dhabi</button>
   </nav>
   <div class="main">
-    <div class="cards">${feedOut}</div>
-    <a class="view-all" href="archive.html">See all news →</a>
+    <div class="feedcol">
+      <div class="cards">${feedOut}</div>
+      <a class="view-all" href="archive.html">See all news →</a>
+    </div>
     <aside class="side">
       <div class="adbox">
         <span class="badge gold">Sponsored</span>
@@ -307,7 +312,7 @@ ${magHeader({ active: "news" })}
         <p>Your developer's luxury launch, shown to readers who are ready to buy.</p>
         <a class="btn btn-dark" href="contact.html">Book this slot →</a>
       </div>
-      ${ad("sidebar", "ad-side", "Sidebar · 300×250")}
+      ${ad("sidebar", "ad-side ad-tall", "Skyscraper · 300×600")}
       <div class="box"><h4>Stories by emirate · last 200</h4>${emirateRows || "<div>No data yet</div>"}</div>
     </aside>
   </div>
