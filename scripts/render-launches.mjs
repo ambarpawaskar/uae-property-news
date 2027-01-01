@@ -157,7 +157,7 @@ export function renderProject(p, related, updated, theme = SITE.theme) {
     <div class="body">${paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
     <p class="disclose">${a ? "This article was written with AI assistance from the reports listed below. " : ""}Prices, payment plans and dates are as reported and can change before or during sales. Confirm details with the developer or a RERA-registered agent.</p>
     <h2 class="sec">Sources</h2>
-    <ul class="srcs">${[...p.sources].reverse().map((s) => `<li><a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener nofollow">${esc(s.title)}</a><span>${esc(s.source)} · ${day(s.date)}</span></li>`).join("")}</ul>
+    <ul class="srcs">${[...p.sources].reverse().map((s) => `<li><a href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener nofollow">${esc(s.title)}</a><span>${esc(s.source)} · ${day(s.date)}</span>${s.summary ? `<p class="src-ex">${esc(s.summary)}</p>` : ""}<a class="src-more" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener nofollow">Read full story at ${esc(s.source)} →</a></li>`).join("")}</ul>
   </article>
   <aside>
     ${ad("sidebar", "ad-side", "Sidebar · 300×250")}
