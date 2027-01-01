@@ -14,7 +14,8 @@ export const adsLive = () => /^ca-pub-\d{10,20}$/.test(ADS.client);
 export function ad(name, cls, label) {
   if (!adsLive()) return `<div class="ad ${cls}" aria-hidden="true"><div class="ad-ph">Ad slot · ${label}</div></div>`;
   const slot = ADS.slots[name];
-  if (!slot) return "";
+  // Publisher ID is live but this unit has no ID yet: keep a labelled space reserved for it.
+  if (!slot) return `<div class="ad ${cls} ad-reserved" aria-label="Advertisement"><span class="ad-label">Advertisement</span></div>`;
   const fmt =
     name === "inFeed"
       ? `data-ad-format="fluid"${ADS.slots.inFeedLayoutKey ? ` data-ad-layout-key="${esc(ADS.slots.inFeedLayoutKey)}"` : ""}`

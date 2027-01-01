@@ -27,6 +27,18 @@ export function makePhotoPool(base = "") {
 }
 const placeholder = (label) => `<div class="frame ph" data-ph="${esc(label)}"></div>`;
 
+const TAG_RE = {
+  launch: /launch|residen|project|handover|unveil/i,
+  rent: /rent|lease|tenan|eviction|landlord/i,
+  policy: /law|rule|regulat|visa|golden|registr|DLD|decree/i,
+  finance: /mortgage|price|fee|loan|invest|yield|sales?\b/i,
+};
+// Topic and emirate tags used by the home page filter tabs.
+const tagsFor = (i) => [
+  ...Object.entries(TAG_RE).filter(([, re]) => re.test(`${i.title} ${i.summary || ""}`)).map(([k]) => k),
+  ...(i.emirates || []).map((e) => "em:" + slug(e)),
+].join(" ");
+
 export const CSS = `
 *{box-sizing:border-box}
 :root{--bg:#f4f2ed;--card:#fffdf9;--ink:#161513;--ink2:#5a564f;--rule:#e5dfd4;--accent:#0f6b5c;--gold:#c2872b;--gold-soft:#fbf3e1;--red:#e53b2c}
@@ -104,6 +116,16 @@ img{display:block;max-width:100%}
 .ad-ph{border:1px dashed var(--rule);border-radius:10px;padding:26px;text-align:center;color:var(--ink2);font-size:12px}
 .foot-site{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--ink2);font-size:13px}
 @media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
+.ad-reserved{display:flex;align-items:center;justify-content:center;min-height:250px;border:1px dashed var(--rule);border-radius:14px;background:#faf7f0;color:var(--ink2);font-size:12px}
+.ad-feed{grid-column:1/-1;min-height:140px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:1px solid var(--rule);background:#fff;color:var(--ink);font:500 13.5px Inter,sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cards .card.hidden{display:none}
+.cards .card.cover{grid-column:1/-1}
+.cards .card.cover .frame{aspect-ratio:16/9}
+.cards .card.cover h3{font-size:26px}
 .frame.ph{background:linear-gradient(135deg,#e7efeb,#f7f0de);display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
 .frame.ph::after{content:attr(data-ph);font:600 22px/1.2 Newsreader,Georgia,serif;color:var(--accent);text-align:center}
 .view-all{display:inline-block;margin:6px 0 40px;font:600 14px Inter,sans-serif;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
@@ -169,7 +191,7 @@ export function cardHtml(i, n, base = "", pool = makePhotoPool(base)) {
 export function renderMagazine(items, updated, launches = []) {
   const recent = items.filter((i) => Date.parse(updated) - Date.parse(i.date) < 864e5);
   const lead = recent.find((i) => i.image && i.summary) || items[0];
-  const feed = items.filter((i) => i !== lead).slice(0, 12);
+  const feed = items.filter((i) => i !== lead).slice(0, 24);
   const pool = makePhotoPool();
   const heroOut = lead ? heroHtml(lead, pool) : "";
   const counts = {};
@@ -181,6 +203,13 @@ export function renderMagazine(items, updated, launches = []) {
     ? `<meta name="google-adsense-account" content="${esc(ADS.client)}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS.client)}" crossorigin="anonymous"></script>`
     : "";
+
+  const launchOut = launchList.map((l) => launchCard(l, pool)).join("");
+  const feedCards = feed.map((i, n) =>
+    cardHtml(i, n, "", pool)
+      .replace('<article class="card"', `<article class="card${n < 2 ? " cover" : ""}" data-tags="${tagsFor(i)}"`));
+  // An in-feed ad slot sits after the sixth story.
+  const feedOut = [...feedCards.slice(0, 6), ad("inFeed", "ad-feed", "In-feed · between stories"), ...feedCards.slice(6)].join("");
 
   return `<!doctype html>
 <html lang="en">
@@ -213,11 +242,20 @@ ${magHeader({ active: "news" })}
   </div>
 
   ${launchList.length ? `<div class="sec"><h2>Featured developer launches</h2><a href="launches/">All launches →</a></div>
-  <div class="feats">${launchList.map((l) => launchCard(l, pool)).join("")}</div>` : ""}
+  <div class="feats">${launchOut}</div>` : ""}
 
   <div class="sec" id="feed"><h2>Latest property news</h2><span class="meta">Updated hourly · ${esc(when(updated))}</span></div>
+  <nav class="tabs" aria-label="Filter news">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="launch">Launches</button>
+    <button aria-pressed="false" data-f="rent">Rentals</button>
+    <button aria-pressed="false" data-f="policy">Policy</button>
+    <button aria-pressed="false" data-f="finance">Finance</button>
+    <button aria-pressed="false" data-f="em:dubai">Dubai</button>
+    <button aria-pressed="false" data-f="em:abu-dhabi">Abu Dhabi</button>
+  </nav>
   <div class="main">
-    <div class="cards">${feed.map((i, n) => cardHtml(i, n, "", pool)).join("")}</div>
+    <div class="cards">${feedOut}</div>
     <a class="view-all" href="archive.html">See all news →</a>
     <aside class="side">
       <div class="adbox">
@@ -233,6 +271,18 @@ ${magHeader({ active: "news" })}
 </main>
 
 <footer class="foot-site"><div class="wrap">${footerLinks()} · © ${esc(SITE.name)}</div></footer>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var f=b.dataset.f;
+    document.querySelectorAll('.cards .card').forEach(function(c){
+      var t=(c.dataset.tags||'').split(' ');
+      c.classList.toggle('hidden', f!=='all' && t.indexOf(f)<0);
+    });
+  });
+});
+</script>
 </body>
 </html>`;
 }
