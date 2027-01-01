@@ -1,7 +1,7 @@
 // Fetch feeds → normalise → filter → tag → dedupe → merge archive → render site.
 // Zero dependencies. Requires Node 20+.
 import { renderArchive } from "./render-archive.mjs";
-import { loadPhotoCache, savePhotoCache, photosFor, queryFor } from "./photos.mjs";
+import { loadPhotoCache, savePhotoCache, photosFor, queriesFor } from "./photos.mjs";
 import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -146,7 +146,11 @@ await writeFile(DATA_FILE, JSON.stringify({ updated, items }, null, 1));
 // Photos for recent stories with no image of their own (cached; not saved into the archive file).
 const PHOTO_FILE = join(ROOT, "data", "photos.json");
 const photoCache = await loadPhotoCache(PHOTO_FILE);
-for (const i of items.slice(0, 120)) if (!i.image) i.photos = await photosFor(queryFor(i), photoCache);
+for (const i of items.slice(0, 120)) {
+  if (i.image) continue;
+  i.photos = [];
+  for (const q of queriesFor(i)) i.photos.push(...(await photosFor(q, photoCache)));
+}
 await savePhotoCache(PHOTO_FILE, photoCache);
 // New Launches: launch-search results plus launch stories already in the news stream.
 const launchItems = launchRaw.map((r) => normalise(r, new Date(Date.now() - 30 * 864e5))).filter(Boolean);
