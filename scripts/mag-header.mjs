@@ -59,6 +59,7 @@ export function magHeader({ base = "", active = "" }) {
         <a class="row" href="${base}./"${cur("news")}><b>Latest news</b><span>Every hour, from UAE publishers</span></a>
         <a class="row hot-link" href="${base}launches/"${cur("launches")}><b>🔥 New launches</b><span>Developer projects, with key facts</span></a>
         <a class="row" href="${base}guides/"${cur("guides")}><b>Buying guides</b><span>Costs, rules and checklists</span></a>
+        <a class="row" href="${base}archive.html"${cur("archive")}><b>All news</b><span>Every story, newest first</span></a>
       </section>
       <section class="grp">
         <h4>Emirates</h4>

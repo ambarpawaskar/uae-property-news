@@ -1,5 +1,6 @@
 // Fetch feeds → normalise → filter → tag → dedupe → merge archive → render site.
 // Zero dependencies. Requires Node 20+.
+import { renderArchive } from "./render-archive.mjs";
 import { readFile, writeFile, mkdir, rm, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -162,12 +163,14 @@ for (const sec of sections) {
   await mkdir(join(OUT_DIR, sec.path, ".."), { recursive: true });
   await writeFile(join(OUT_DIR, sec.path), sec.html);
 }
+// Full archive: every story, newest first (linked from the home page and the menu).
+await writeFile(join(OUT_DIR, "archive.html"), renderArchive(items.slice(0, SITE.renderItems), updated));
 // Buying guides: guides/*.md -> /guides/<name>.html, plus the /guides/ index.
 const guidePages = await renderGuides(updated);
 await mkdir(join(OUT_DIR, "guides"), { recursive: true });
 for (const g of guidePages) await writeFile(join(OUT_DIR, g.path), g.html);
 // Only substantial pages go in the sitemap; thin launch pages are also marked noindex.
-const urls = [[base, updated], [base + "launches/", updated], ...["about.html", "editorial-policy.html", "contact.html"].map((f) => [base + f, updated]), ...sections.filter((sec) => sec.count).map((sec) => [base + sec.path, updated]), ...guidePages.map((g) => [base + g.path, updated]), ...launches.filter(isIndexable).map((l) => [`${base}launches/${l.slug}.html`, l.article?.generatedAt || l.updated])];
+const urls = [[base, updated], [base + "archive.html", updated], [base + "launches/", updated], ...["about.html", "editorial-policy.html", "contact.html"].map((f) => [base + f, updated]), ...sections.filter((sec) => sec.count).map((sec) => [base + sec.path, updated]), ...guidePages.map((g) => [base + g.path, updated]), ...launches.filter(isIndexable).map((l) => [`${base}launches/${l.slug}.html`, l.article?.generatedAt || l.updated])];
 await writeFile(join(OUT_DIR, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d.slice(0, 10)}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 await writeFile(join(OUT_DIR, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);
 await writeFile(join(OUT_DIR, "news.json"), JSON.stringify({ updated, items: items.slice(0, 200).map(({ key, direct, ...i }) => i) }));

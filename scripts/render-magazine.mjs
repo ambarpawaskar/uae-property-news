@@ -15,6 +15,18 @@ const PHOTO = {
 };
 const STORY_FALLBACK = [PHOTO.skyline, PHOTO.villa, PHOTO.beach, PHOTO.offices];
 
+// One pool per page. A stock photo is handed out once; when the pool is empty, a card gets a
+// typographic placeholder instead of a repeat. Real publisher images are also used at most once.
+export function makePhotoPool(base = "") {
+  const free = [...STORY_FALLBACK];
+  const seen = new Set();
+  return {
+    take() { const src = free.shift(); return src ? base + src : null; },
+    claim(url) { if (!url || seen.has(url)) return false; seen.add(url); return true; },
+  };
+}
+const placeholder = (label) => `<div class="frame ph" data-ph="${esc(label)}"></div>`;
+
 export const CSS = `
 *{box-sizing:border-box}
 :root{--bg:#f4f2ed;--card:#fffdf9;--ink:#161513;--ink2:#5a564f;--rule:#e5dfd4;--accent:#0f6b5c;--gold:#c2872b;--gold-soft:#fbf3e1;--red:#e53b2c}
@@ -92,6 +104,9 @@ img{display:block;max-width:100%}
 .ad-ph{border:1px dashed var(--rule);border-radius:10px;padding:26px;text-align:center;color:var(--ink2);font-size:12px}
 .foot-site{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--ink2);font-size:13px}
 @media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
+.frame.ph{background:linear-gradient(135deg,#e7efeb,#f7f0de);display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+.frame.ph::after{content:attr(data-ph);font:600 22px/1.2 Newsreader,Georgia,serif;color:var(--accent);text-align:center}
+.view-all{display:inline-block;margin:6px 0 40px;font:600 14px Inter,sans-serif;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:2px}
 @media (max-width:600px){.brand.logo img{height:72px}.hero{min-height:440px}.hero-body{padding:22px}.feats{grid-template-columns:1fr}.band{padding:12px}}
 `;
 
@@ -100,10 +115,12 @@ const ext = (href) => (href ? ` href="${esc(safeUrl(href))}" target="_blank" rel
 // If a feed photo is missing or blocked, drop back to an illustrative photo instead of an empty box.
 const fallbackOnError = (src) => `onerror="this.onerror=null;this.src='${src}'"`;
 
-function heroHtml(lead) {
-  const img = lead.image
-    ? `<img src="${esc(safeUrl(lead.image))}" alt="" loading="eager" referrerpolicy="no-referrer" ${fallbackOnError(PHOTO.skyline)}>`
-    : `<img src="${PHOTO.skyline}" alt="" loading="eager">`;
+function heroHtml(lead, pool) {
+  const own = lead.image && pool.claim(lead.image);
+  const stock = own ? null : pool.take() || PHOTO.skyline;
+  const img = own
+    ? `<img src="${esc(safeUrl(lead.image))}" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()">`
+    : `<img src="${stock}" alt="Illustrative image" loading="eager">`;
   return `<section class="hero" aria-label="Top story">
   ${img}
   <div class="hero-body">
@@ -116,10 +133,13 @@ function heroHtml(lead) {
 </section>`;
 }
 
-function launchCard(l, i) {
-  const photo = [PHOTO.villa, PHOTO.beach, PHOTO.offices][i % 3];
+function launchCard(l, pool) {
+  const photo = pool.take();
+  const frame = photo
+    ? `<div class="frame"><img src="${photo}" alt="Illustrative image"><span class="illus">Illustrative</span></div>`
+    : placeholder(l.emirate || "UAE");
   return `<article class="feat">
-  <div class="frame"><img src="${photo}" alt="Illustrative image"><span class="badge">New launch</span><span class="price">${esc(l.emirate || "UAE")}</span><span class="illus">Illustrative</span></div>
+  ${frame.replace('</div>', '<span class="badge">New launch</span><span class="price">' + esc(l.emirate || "UAE") + '</span></div>')}
   <div class="body">
     <span class="kicker">${esc(l.developer || "Developer not yet stated")}${l.area ? " · " + esc(l.area) : ""}</span>
     <h3><a href="launches/${esc(l.slug)}.html">${esc(l.project)}</a></h3>
@@ -128,14 +148,16 @@ function launchCard(l, i) {
 </article>`;
 }
 
-export function cardHtml(i, n, base = "") {
-  const fallback = base + STORY_FALLBACK[n % STORY_FALLBACK.length];
-  const img = i.image
-    ? `<img src="${esc(safeUrl(i.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" ${fallbackOnError(fallback)}>`
-    : `<img src="${fallback}" alt="Illustrative image" loading="lazy">`;
-  const illus = i.image ? "" : `<span class="illus">Illustrative</span>`;
+export function cardHtml(i, n, base = "", pool = makePhotoPool(base)) {
+  const own = i.image && pool.claim(i.image);
+  const stock = own ? null : pool.take();
+  const frame = own
+    ? `<div class="frame"><img src="${esc(safeUrl(i.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph');this.parentNode.dataset.ph='${esc(i.emirates?.[0] || "UAE")}';this.remove()"></div>`
+    : stock
+      ? `<div class="frame"><img src="${stock}" alt="Illustrative image" loading="lazy"><span class="illus">Illustrative</span></div>`
+      : placeholder(i.emirates?.[0] || "UAE");
   return `<article class="card">
-  <div class="frame">${img}${i.emirates?.[0] ? `<span class="badge green" style="position:absolute;top:12px;left:12px">${esc(i.emirates[0])}</span>` : ""}${illus}</div>
+  ${frame.replace('</div>', `${i.emirates?.[0] ? `<span class="badge green" style="position:absolute;top:12px;left:12px">${esc(i.emirates[0])}</span>` : ""}</div>`)}
   <div class="body">
     <h3><a${ext(i.link)}>${esc(i.title)}</a></h3>
     ${i.summary ? `<p>${esc(i.summary.slice(0, 160))}</p>` : ""}
@@ -147,7 +169,9 @@ export function cardHtml(i, n, base = "") {
 export function renderMagazine(items, updated, launches = []) {
   const recent = items.filter((i) => Date.parse(updated) - Date.parse(i.date) < 864e5);
   const lead = recent.find((i) => i.image && i.summary) || items[0];
-  const feed = items.filter((i) => i !== lead).slice(0, 24);
+  const feed = items.filter((i) => i !== lead).slice(0, 12);
+  const pool = makePhotoPool();
+  const heroOut = lead ? heroHtml(lead, pool) : "";
   const counts = {};
   for (const i of items.slice(0, 200)) for (const e of i.emirates || []) counts[e] = (counts[e] || 0) + 1;
   const emirateRows = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6)
@@ -177,7 +201,7 @@ ${adsHead}
 ${magHeader({ active: "news" })}
 
 <main class="wrap">
-  ${lead ? heroHtml(lead) : ""}
+  ${heroOut}
 
   <div class="band">
     <div>
@@ -189,11 +213,12 @@ ${magHeader({ active: "news" })}
   </div>
 
   ${launchList.length ? `<div class="sec"><h2>Featured developer launches</h2><a href="launches/">All launches →</a></div>
-  <div class="feats">${launchList.map(launchCard).join("")}</div>` : ""}
+  <div class="feats">${launchList.map((l) => launchCard(l, pool)).join("")}</div>` : ""}
 
   <div class="sec" id="feed"><h2>Latest property news</h2><span class="meta">Updated hourly · ${esc(when(updated))}</span></div>
   <div class="main">
-    <div class="cards">${feed.map((i, n) => cardHtml(i, n)).join("")}</div>
+    <div class="cards">${feed.map((i, n) => cardHtml(i, n, "", pool)).join("")}</div>
+    <a class="view-all" href="archive.html">See all news →</a>
     <aside class="side">
       <div class="adbox">
         <span class="badge gold">Sponsored</span>
