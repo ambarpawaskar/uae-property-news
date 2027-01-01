@@ -604,3 +604,12 @@ ${items.map((i) => `<item><title>${esc(i.title)}</title><link>${esc(i.link)}</li
 </channel></rss>`;
 }
 
+// Sitewide structured data: the publication and the site, so search engines can tie every page to it.
+export function siteJsonLd() {
+  const root = SITE.url.replace(/\/?$/, "/");
+  const org = { "@type": "NewsMediaOrganization", "@id": root + "#org", name: SITE.name, url: root, logo: { "@type": "ImageObject", url: root + "assets/logo.png" } };
+  if (SITE.contactEmail) org.email = SITE.contactEmail;
+  const web = { "@type": "WebSite", "@id": root + "#site", url: root, name: SITE.name, description: SITE.tagline, publisher: { "@id": root + "#org" }, inLanguage: "en-GB" };
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [org, web] }).replace(/</g, "\\u003c")}</script>`;
+}
+

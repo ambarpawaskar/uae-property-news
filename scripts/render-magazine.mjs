@@ -4,7 +4,7 @@
 // Photos come from assets/ (copied into the site by build.mjs). Anything standing in for a
 // real story or launch is marked "Illustrative", so no stock photo passes as the story's own.
 import { SITE, ADS } from "../config.mjs";
-import { esc, safeUrl, fmt, ad, adsLive, footerLinks } from "./render.mjs";
+import { esc, safeUrl, fmt, ad, adsLive, footerLinks, siteJsonLd } from "./render.mjs";
 import { magHeader, HEADER_CSS, slug } from "./mag-header.mjs";
 
 const PHOTO = {
@@ -283,6 +283,18 @@ export function renderMagazine(items, updated, launches = []) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(SITE.name)}: Dubai & UAE Real Estate News</title>
 <meta name="description" content="${esc(SITE.tagline)}">
+<link rel="canonical" href="${SITE.url.replace(/\/?$/, "/")}">
+<meta property="og:title" content="${esc(SITE.name)}: Dubai & UAE Real Estate News">
+<meta property="og:description" content="${esc(SITE.tagline)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE.url.replace(/\/?$/, "/")}">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:image" content="${SITE.url.replace(/\/?$/, "/")}assets/photo-01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(SITE.name)}: Dubai & UAE Real Estate News">
+<meta name="twitter:description" content="${esc(SITE.tagline)}">
+<meta name="twitter:image" content="${SITE.url.replace(/\/?$/, "/")}assets/photo-01.jpg">
+${siteJsonLd()}
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

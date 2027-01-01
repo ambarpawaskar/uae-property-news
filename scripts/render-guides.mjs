@@ -140,7 +140,7 @@ function guidePage(g, others, updated) {
 </section>
 <main class="wrap grid">
   <article class="guide body">
-    <figure class="guide-hero"><img src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="Illustrative photo for this guide" width="1200" height="675"><figcaption>Illustrative image</figcaption></figure>
+    <figure class="guide-hero"><img src="../assets/${esc(g.meta.image || "photo-01.jpg")}" alt="${esc(title)}: illustrative photo" width="1200" height="675"><figcaption>Illustrative image</figcaption></figure>
     ${withInArticleAds(g.html)}
   </article>
   <aside>
@@ -149,8 +149,25 @@ function guidePage(g, others, updated) {
     ${ad("sidebar", "ad-side", "Sidebar · 300×250")}
   </aside>
 </main>`;
+  const root = SITE.url.replace(/\/?$/, "/");
+  const pageUrl = `${root}guides/${g.slug}.html`;
+  const modified = g.meta.last_reviewed ? new Date(g.meta.last_reviewed) : null;
+  const jsonLd = `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Article", headline: title, description: desc, image: root + "assets/" + (g.meta.image || "photo-01.jpg"),
+        ...(modified && !isNaN(modified) ? { dateModified: modified.toISOString().slice(0, 10) } : {}),
+        author: { "@type": "Organization", name: SITE.name, url: root }, publisher: { "@id": root + "#org" },
+        mainEntityOfPage: pageUrl, articleSection: g.meta.category || "Guide", inLanguage: "en-GB" },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: root },
+        { "@type": "ListItem", position: 2, name: "Guides", item: `${root}guides/` },
+        { "@type": "ListItem", position: 3, name: title, item: pageUrl } ] },
+    ] }).replace(/</g, "\\u003c")}</script>`;
   return magShell({
     title: `${title} | ${SITE.name}`,
+    jsonLd,
+    image: g.meta.image || "photo-01.jpg",
     description: desc,
     canonical: `${SITE.url.replace(/\/?$/, "/")}guides/${g.slug}.html`,
     base: "../",

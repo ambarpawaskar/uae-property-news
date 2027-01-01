@@ -2,7 +2,7 @@
 // plus the styles for launch pages and the About / Editorial / Contact / Privacy pages.
 // render-launches.mjs and render-info.mjs hand their pages to magShell() when SITE.layout is "magazine".
 import { SITE, ADS } from "../config.mjs";
-import { esc, adsLive, ad, footerLinks } from "./render.mjs";
+import { esc, adsLive, ad, footerLinks, siteJsonLd } from "./render.mjs";
 import { CSS as MAG_CSS } from "./render-magazine.mjs";
 import { magHeader, HEADER_CSS } from "./mag-header.mjs";
 
@@ -60,7 +60,9 @@ aside h4{margin:0 0 10px;font:700 11px Inter,sans-serif;text-transform:uppercase
 // Lazy ad loader (same rules as the homepage: only fill slots that are on screen).
 const AD_JS = `<script>(()=>{const p=new Set(document.querySelectorAll("ins.ad-ins"));const f=i=>{if(!p.has(i)||!i.offsetWidth)return;p.delete(i);i.classList.add("adsbygoogle");try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}};if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&f(e.target)),{rootMargin:"400px 0px"});p.forEach(i=>io.observe(i))}else p.forEach(f)})();</script>`;
 
-export function magShell({ title, description, canonical, base = "", body, jsonLd = "", updated, active = "", noindex = false, ogType = "website", css = "" }) {
+export function magShell({ title, description, canonical, base = "", body, jsonLd = "", updated, active = "", noindex = false, ogType = "website", css = "", image = "photo-01.jpg" }) {
+  const root = SITE.url.replace(/\/?$/, "/");
+  const shareImage = root + "assets/" + image;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -72,6 +74,13 @@ export function magShell({ title, description, canonical, base = "", body, jsonL
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${ogType}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:site_name" content="${esc(SITE.name)}">
+<meta property="og:image" content="${esc(shareImage)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(shareImage)}">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="alternate" type="application/rss+xml" title="${esc(SITE.name)}" href="${base}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,6 +88,7 @@ export function magShell({ title, description, canonical, base = "", body, jsonL
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 ${adsLive() ? `<meta name="google-adsense-account" content="${esc(ADS.client)}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(ADS.client)}" crossorigin="anonymous"></script>` : ""}
+${siteJsonLd()}
 ${jsonLd}
 <style>${MAG_CSS}${MAG_PAGE_CSS}${HEADER_CSS}${css}</style>
 </head>
