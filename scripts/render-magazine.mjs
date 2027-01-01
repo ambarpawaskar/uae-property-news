@@ -33,6 +33,16 @@ export function makePhotoPool(base = "") {
 }
 const placeholder = (label) => `<div class="frame ph" data-ph="${esc(label)}"></div>`;
 
+export const SEARCH_CSS = `
+.search{display:flex;gap:8px;margin:18px 0 0}
+.search input{flex:1;min-width:0;font:400 15px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:99px;padding:12px 18px;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search button{font:600 14px Inter,sans-serif;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:0 18px;cursor:pointer}
+.qlinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.qlinks a{font:500 13px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:99px;padding:6px 13px}
+.qlinks a:hover{border-color:var(--ink)}
+`;
+
 const TAG_RE = {
   launch: /launch|residen|project|handover|unveil/i,
   rent: /rent|lease|tenan|eviction|landlord/i,
@@ -123,6 +133,7 @@ img{display:block;max-width:100%}
 .ad-ph{border:1px dashed var(--rule);border-radius:10px;padding:26px;text-align:center;color:var(--ink2);font-size:12px}
 .foot-site{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--ink2);font-size:13px}
 @media (max-width:940px){.main{grid-template-columns:1fr}.feats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}
+${SEARCH_CSS}
 .frame .credit{position:absolute;left:12px;bottom:10px;z-index:3;max-width:62%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 10.5px Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:99px}
 .frame .credit a{color:#fff;text-decoration:underline}
 .ticker-bar{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin:18px 0 0;overflow:hidden}
@@ -162,6 +173,16 @@ const when = (iso) => fmt(iso, { day: "numeric", month: "short", hour: "2-digit"
 const ext = (href) => (href ? ` href="${esc(safeUrl(href))}" target="_blank" rel="noopener nofollow"` : ` href="#"`);
 // If a feed photo is missing or blocked, drop back to an illustrative photo instead of an empty box.
 const fallbackOnError = (src) => `onerror="this.onerror=null;this.src='${src}'"`;
+
+// Search bar and quick links. Searching opens the full archive, filtered to the query.
+
+function searchHtml() {
+  return `<form class="search" role="search" action="archive.html" method="get">
+    <input type="search" name="q" placeholder="Search news, developers, areas" aria-label="Search news" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <div class="qlinks" aria-label="Quick links"><a href="launches/">New launches</a><a href="guides/">Buying guides</a><a href="archive.html">All news</a></div>`;
+}
 
 // Scrolling strip of the latest headlines, placed under the masthead. Pauses on hover.
 function tickerHtml(list) {
@@ -274,6 +295,7 @@ ${adsHead}
 ${magHeader({ active: "news" })}
 
 <main class="wrap">
+  ${searchHtml()}
   ${tickerHtml(items.slice(0, 12))}
   ${heroOut}
 

@@ -2,6 +2,7 @@
 import { SITE } from "../config.mjs";
 import { esc, fmt } from "./render.mjs";
 import { magShell } from "./mag-shell.mjs";
+import { SEARCH_CSS } from "./render-magazine.mjs";
 
 const when = (iso) => fmt(iso, { day: "numeric", month: "short", year: "numeric" });
 
@@ -19,8 +20,30 @@ export function renderArchive(items, updated) {
   <div class="meta">${items.length} stories · updated hourly</div>
 </section>
 <main class="wrap">
-  <ol class="archive">${rows}</ol>
-</main>`;
+  <form class="search" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="Search news, developers, areas" aria-label="Search news" autocomplete="off">
+  </form>
+  <p class="meta" id="count" aria-live="polite"></p>
+  <ol class="archive" id="list">${rows}</ol>
+</main>
+<script>
+(function(){
+  var q=document.getElementById('q'), list=document.getElementById('list'), count=document.getElementById('count');
+  var rows=[].slice.call(list.children);
+  function apply(){
+    var t=q.value.trim().toLowerCase(), n=0;
+    rows.forEach(function(r){
+      var hit=!t||r.textContent.toLowerCase().indexOf(t)>-1;
+      r.hidden=!hit; if(hit) n++;
+    });
+    count.textContent=t? n+' matching stories' : '';
+  }
+  var start=new URLSearchParams(location.search).get('q');
+  if(start){ q.value=start; }
+  q.addEventListener('input',apply);
+  apply();
+})();
+</script>`;
   return magShell({
     title: `All Property News | ${SITE.name}`,
     description: "Every UAE property story we hold, newest first, linked to the original reports.",
@@ -34,6 +57,8 @@ export function renderArchive(items, updated) {
 .archive .a-date{font-size:12.5px;color:var(--ink2);padding-top:3px}
 .archive a{font:600 16px/1.35 Newsreader,Georgia,serif}
 .archive a:hover{color:var(--accent)}
-.archive .a-meta{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}`,
+.archive li[hidden]{display:none}
+.archive .a-meta{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+${SEARCH_CSS}`,
   });
 }
